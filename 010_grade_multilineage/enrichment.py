@@ -6,14 +6,17 @@ from scipy.stats import hypergeom
 from prepare import ROOT,OUT,LINEAGES
 from grade_analysis import bh
 DEST=OUT/"enrichment"
+# Local reference gene sets; missing libraries are recorded and skipped explicitly.
 LIBS={
     "GO_BP":ROOT/"003_trajectory/pathways/go_bp.gmt",
     "KEGG":ROOT/"003_trajectory/pathways/kegg_human.gmt",
     "Hallmark":ROOT/"007_cnmf_branch_grade/h.all.v2026.2.Hs.symbols.gmt",
     "Reactome":ROOT/"007_cnmf_branch_grade/c2.cp.reactome.v2026.2.Hs.symbols.gmt",
 }
+# Read GMT files into a pathway-to-gene-set mapping.
 def gmt(path):
     return {t[0]:set(t[2:]) for line in path.read_text(encoding="utf-8-sig").splitlines() if len(t:=line.split("\t"))>2}
+# Test cNMF top-gene overlap against the program's observed-gene background.
 def ora(top,universe,library):
     top=set(top)&universe
     rows=[]
@@ -23,11 +26,13 @@ def ora(top,universe,library):
         hits=top&gs
         rows.append({"term":term,"background":len(universe),"set_size":len(gs),"query_size":len(top),"overlap":len(hits),"genes":";".join(sorted(hits)),"p":hypergeom.sf(len(hits)-1,len(universe),len(gs),len(top))})
     return rows
+# Save a unique, signed gene ranking for the official fgseaMultilevel stage.
 def ranking(d,name,gene,value,unique=True):
     z=d[[gene,value]].rename(columns={gene:"gene",value:"score"}).dropna()
     z=z.loc[z.gene.astype(str).str.fullmatch(r"[A-Za-z0-9_.-]+")&np.isfinite(z.score)]
     if unique:z=z.loc[~z.gene.duplicated(keep=False)]
     if len(z)>=30:z.sort_values("score",ascending=False).to_csv(DEST/"ranks"/(name+".tsv"),sep="\t",index=False)
+# Build independent patient-level RNA/protein rankings and cNMF program ORA tables.
 def main():
     (DEST/"ranks").mkdir(parents=True,exist_ok=True)
     libs={k:gmt(v) for k,v in LIBS.items() if v.exists()}

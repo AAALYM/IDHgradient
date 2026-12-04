@@ -7,6 +7,7 @@ from scipy import stats, sparse
 from prepare import ROOT, OUT, LINEAGES, clinical
 
 DEST=OUT/"grade_summary"
+# Apply Benjamini-Hochberg correction separately within each planned feature family.
 def bh(p):
     p=np.asarray(p,dtype=float); out=np.full(len(p),np.nan)
     keep=np.isfinite(p)
@@ -17,6 +18,7 @@ def bh(p):
         out[keep]=back
     return out
 
+# Summarize repeated patient-level measurements by WHO Grade without imputing missing values.
 def grade_table(matrix, meta, family, min_n=2):
     """One row per patient/specimen, missing values not imputed."""
     assert matrix.index.is_unique and meta.index.is_unique
@@ -51,6 +53,7 @@ def grade_table(matrix, meta, family, min_n=2):
 def write(table,name,index=False):
     table.to_csv(DEST/(name+".csv"),index=index,encoding="utf-8-sig")
 
+# Produce lineage composition, RNA pseudobulk, program, trajectory, and proteome summaries.
 def main():
     DEST.mkdir(parents=True,exist_ok=True)
     meta=pd.read_csv(OUT/"clinical.csv",index_col="trajectory_patient")

@@ -4,10 +4,12 @@ import pandas as pd
 from scipy import stats
 from prepare import ROOT,OUT,LINEAGES
 from grade_analysis import bh
+# Compare independently discovered grade rankings, pathway signs, and program weights.
 def main():
     dest=OUT/"integration";dest.mkdir(exist_ok=True)
     summary=OUT/"grade_summary"
     p=summary/"rna_protein_grade_concordance.csv"
+    # Gene-level RNA/protein Grade effect correlations are descriptive, not patient-level tests.
     if p.exists():
         d=pd.read_csv(p);rows=[]
         for name,g in d.groupby("lineage"):
@@ -34,7 +36,7 @@ def main():
             q["both_fdr_05"]=q.rna_FDR.lt(.05)&q.protein_FDR.lt(.05)&q.same_direction
             rows.append(q.assign(lineage=lineage,protein_rank=pf.stem,metric=metric,library=lib))
     if rows:pd.concat(rows,ignore_index=True).to_csv(dest/"pathway_concordance.csv",index=False)
-    # Independent signed protein-program weights versus RNA program spectra.
+    # Compare frozen independent protein program weights with each lineage's RNA spectra.
     weights=ROOT/"008_proteome_cnmf/signed_protein_weights.csv"
     if weights.exists():
         p=pd.read_csv(weights)

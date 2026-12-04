@@ -3,13 +3,16 @@ import argparse
 import sys
 import json
 from pathlib import Path
+from prepare import ROOT,OUT,LINEAGES
+
+# Import the tested 007 solver before Scanpy so its thread limits apply before Numba starts.
+sys.path.insert(0,str(ROOT/"007_cnmf_branch_grade"))
+import discover as legacy
+
 import anndata as ad
 import numpy as np
 import pandas as pd
 import scanpy as sc
-from prepare import ROOT,OUT,LINEAGES
-sys.path.insert(0,str(ROOT/"007_cnmf_branch_grade"))
-import discover as legacy
 
 def main():
     p=argparse.ArgumentParser()

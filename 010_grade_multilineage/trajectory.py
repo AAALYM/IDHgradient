@@ -12,6 +12,7 @@ from scipy import sparse
 from scipy.sparse.csgraph import connected_components
 from prepare import ROOT, OUT, LINEAGES
 
+# Parse one lineage and choose raw or patient-adjusted trajectory representation.
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--lineage",choices=LINEAGES,required=True)
@@ -21,10 +22,12 @@ def main():
     args=p.parse_args()
     d=OUT/args.lineage/("trajectory_adjusted" if args.adjust else "trajectory_raw")
     d.mkdir(parents=True,exist_ok=False)
+    # Load source counts and apply the prespecified minimum data requirement.
     a=ad.read_h5ad(OUT/args.lineage/"counts.h5ad")
     if a.n_obs<100 or a.obs.patient.nunique()<3:
         (d/"status.json").write_text(json.dumps({"status":"insufficient_cells_or_patients"}))
         return
+    # Normalize, select patient-aware variable genes, and build the low-dimensional graph.
     raw=sparse.csr_matrix(a.X)
     sc.pp.normalize_total(a,target_sum=1e4);sc.pp.log1p(a)
     b=a.copy();sc.pp.filter_genes(b,min_cells=3)
@@ -57,6 +60,7 @@ def main():
     pcs=b.obsm["X_pca"]
     cand=idx[b.obs.grade.iloc[idx].eq(2).to_numpy()]
     root=str(b.obs_names[cand[np.argmin(((pcs[cand]-pcs[idx].mean(0))**2).sum(1))]])
+    # Save the selected root and compact input files needed by Monocle3.
     ranks.to_csv(d/"root_ranks.csv",index=False)
     b.obs.to_csv(d/"cells.csv",index_label="cell")
     pd.DataFrame(b.obsm["X_umap"],index=b.obs_names,columns=["UMAP1","UMAP2"]).to_csv(d/"umap.csv")
@@ -65,6 +69,7 @@ def main():
     status={"root":root,"root_rule":"Grade2 enriched cluster; descriptive","cells":b.n_obs}
     for suffix,arr in [("p",raw.indptr),("i",raw.indices),("x",raw.data)]:
         arr.astype("<i4").tofile(d/("counts."+suffix+".bin"))
+    # Run the official Monocle3 entry point and remove its temporary binary count exchange files.
     try:
         subprocess.run([args.rscript,str(ROOT/"009_trajectory_robustness/monocle3.R"),str(d),root,str(args.adjust).upper(),str(args.seed)],check=True)
         status["monocle3"]="ok"
@@ -73,6 +78,7 @@ def main():
         (d/"monocle3_error.txt").write_text(traceback.format_exc(),encoding="utf-8")
     finally:
         for suffix in ["p","i","x"]:(d/("counts."+suffix+".bin")).unlink(missing_ok=True)
+    # Run Palantir on the connected root component and preserve fate probabilities.
     try:
         import palantir
         n,labels=connected_components(b.obsp["connectivities"],directed=False)

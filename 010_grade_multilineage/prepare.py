@@ -1,15 +1,26 @@
 """Prepare all lineages without overwriting previous analyses."""
 from pathlib import Path
 import re
+import os
+import h5py
 import anndata as ad
 import pandas as pd
 import numpy as np
 from scipy import sparse
+from anndata._io.specs import IOSpec, _REGISTRY
 
 HERE=Path(__file__).resolve().parent
-ROOT=HERE.parent
+# Allow a nested Git checkout to read the user's existing data without copying it.
+ROOT=Path(os.environ.get("IDHGRADIENT_DATA_ROOT",HERE.parent)).resolve()
 OUT=HERE/"results"
 LINEAGES={"Tumor":"Tumor_cells","Myeloid":"Myeloid_cells","Oligodendrocytes":"Oligodendrocytes","Lymphocyte":"Lymphocyte","B_cells":"B_cells"}
+
+# AnnData 0.11 cannot decode the standard null node used for uns/log1p/base in these H5AD files.
+_NULL_SPEC=IOSpec("null","0.1.0")
+if not _REGISTRY.has_read(_NULL_SPEC,h5py.Dataset):
+    _REGISTRY.register_read(h5py.Dataset,_NULL_SPEC)(lambda elem,**kwargs: None)
+# Permit AnnData 0.11 to serialize nullable string columns in patient metadata.
+ad.settings.allow_write_nullable_strings=True
 
 def grade(x):
     s=str(x).strip().upper()

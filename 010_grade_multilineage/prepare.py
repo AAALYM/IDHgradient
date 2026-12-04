@@ -9,7 +9,7 @@ from scipy import sparse
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 OUT=HERE/"results"
-LINEAGES={"Tumor":"Tumor_cells","Myeloid":"Myeloid","Oligodendrocytes":"Oligodendrocytes","Lymphocyte":"Lymphocyte","B_cells":"B cells"}
+LINEAGES={"Tumor":"Tumor_cells","Myeloid":"Myeloid_cells","Oligodendrocytes":"Oligodendrocytes","Lymphocyte":"Lymphocyte","B_cells":"B_cells"}
 
 def grade(x):
     s=str(x).strip().upper()
@@ -51,7 +51,8 @@ def main():
             a=source[src.index[src.Cell_type.eq(labels[key])]].copy()
             x=counts(a)
         obs=a.obs[["patient","orig.ident"]].copy()
-        obs=obs.join(c[["grade","PR_Status","Cohort_ID"]],on="patient",validate="many_to_one")
+        obs=obs.join(c[["grade","PR_Status","Cohort_ID","trajectory_sample"]],on="patient",validate="many_to_one")
+        assert obs["orig.ident"].eq(obs.trajectory_sample).all(), "Sample mapping mismatch"
         assert obs.grade.notna().all()
         obs["umi"]=np.asarray(x.sum(1)).ravel()
         obs["n_gene"]=np.asarray((x>0).sum(1)).ravel()
@@ -66,6 +67,6 @@ def main():
         obj.obs.groupby(["patient","grade","PR_Status"],observed=True).size().rename("n").reset_index().assign(lineage=name).to_csv(d/"patient_counts.csv",index=False)
         rows.append(pd.read_csv(d/"patient_counts.csv"))
     pd.concat(rows,ignore_index=True).to_csv(OUT/"patient_lineage_counts.csv",index=False)
-    c[["grade","PR_Status","Cohort_ID"]].to_csv(OUT/"clinical.csv")
+    c[["grade","PR_Status","Cohort_ID"]].to_csv(OUT/"clinical.csv",index_label="trajectory_patient")
 if __name__=="__main__":
     main()

@@ -158,6 +158,9 @@ def fit(a, args, dest):
             import palantir
             palantir.utils.run_diffusion_maps(b,n_components=10,knn=30,seed=args.seed)
             ms = palantir.utils.determine_multiscale_space(b)
+            if ms is None:
+                ms = b.obsm["DM_EigenVectors_multiscaled"]
+            ms = pd.DataFrame(np.asarray(ms), index=b.obs_names)
             result = palantir.core.run_palantir(ms,root,terminal_states=None,knn=30,
                 num_waypoints=min(1200,b.n_obs),n_jobs=4,use_early_cell_as_start=True,seed=args.seed)
             pd.DataFrame({"pseudotime":result.pseudotime,"entropy":result.entropy}).to_csv(dest/"palantir_cells.csv",index_label="cell")
@@ -201,6 +204,7 @@ def main():
     p.add_argument("--all-pairs",action="store_true")
     p.add_argument("--dtw",action="store_true")
     p.add_argument("--tree",choices=["native","m3"],default="native")
+    p.add_argument("--resume",action="store_true")
     args=p.parse_args()
     out=HERE/"results"/safe(args.tag)
     if args.stage=="capital":
@@ -223,6 +227,13 @@ def main():
     for name,d in jobs:
         dest=out/args.scope/name
         if dest.exists():
+            if args.resume and (dest/"status.json").exists():
+                prior = json.loads((dest/"parameters.json").read_text())
+                keys = ["scope","seed","cap","depth","no_thin","adjust","cnv_only","hvg","resolution","skip_r","skip_palantir"]
+                if any(prior.get(k) != vars(args)[k] for k in keys):
+                    raise ValueError("Existing run has different parameters: "+str(dest))
+                if json.loads((dest/"status.json").read_text()).get("status") == "fit_complete":
+                    continue
             raise FileExistsError(str(dest))
         try:
             fit(d.copy(),args,dest)

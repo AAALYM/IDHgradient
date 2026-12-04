@@ -42,6 +42,8 @@ def grade_table(matrix, meta, family, min_n=2):
             rec["p_kw"]=stats.kruskal(*a).pvalue if np.ptp(np.concatenate(a))>0 else 1.
         rows.append(rec)
     result=pd.DataFrame(rows)
+    for key in ["g4_minus_g2","rho","p_g4_g2","p_trend","p_kw"]:
+        if key not in result: result[key]=np.nan
     for key in ["p_g4_g2","p_trend","p_kw"]:
         if key in result: result[key+"_bh"]=bh(result[key])
     return result
@@ -54,7 +56,7 @@ def main():
     meta=pd.read_csv(OUT/"clinical.csv",index_col="trajectory_patient")
     assert meta.index.is_unique
     cells=pd.read_csv(OUT/"patient_lineage_counts.csv")
-    counts=cells.pivot_table(index="patient",columns="lineage",values="n",aggfunc="sum",fill_value=0)
+    counts=cells.pivot_table(index="patient",columns="lineage",values="n",aggfunc="sum",fill_value=0).reindex(meta.index,fill_value=0)
     fractions=counts.div(counts.sum(axis=1),axis=0)
     write(counts,"lineage_counts",True);write(fractions,"lineage_fractions",True)
     write(grade_table(fractions,meta,"lineage_composition"),"lineage_grade")
@@ -85,7 +87,13 @@ def main():
             pm=pm.loc[pm.index.intersection(pd.Index(patients[use]))]
             write(pm,name+"_program_patient",True)
             write(grade_table(pm,meta,name+"_program"),name+"_program_grade")
-            rna_programs.append(pm.add_prefix(name+"__"))
+            rna_programs.append(pm.add_prefix(name+"__usage__"))
+        independent=d/"cnmf"/"patient_independent_scores.csv"
+        if independent.exists():
+            scores=pd.read_csv(independent,index_col="patient")
+            scores=scores.loc[scores.index.intersection(pd.Index(patients[use]))]
+            write(grade_table(scores,meta,name+"_independent_program"),name+"_independent_program_grade")
+            rna_programs.append(scores.add_prefix(name+"__score__"))
         for mode in ["trajectory_raw","trajectory_adjusted"]:
             f=d/mode
             if not (f/"cells.csv").exists():continue

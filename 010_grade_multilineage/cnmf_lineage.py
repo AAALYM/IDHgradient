@@ -71,13 +71,24 @@ def main():
         score=spec
     # Full-lineage projection in batches. TPM uses full original UMI denominator.
     usage=[];unclosed=[]
+    panel_genes=Path(obj.paths["nmf_genes_list"]).read_text(encoding="utf-8").splitlines()
     for start in range(0,a.n_obs,2000):
         block=legacy.compute_tpm(a[start:start+2000].copy())
-        u,v=legacy.project(obj,k,block)
-        usage.append(u);unclosed.append(v)
+        keep=np.asarray(block[:,panel_genes].X.sum(axis=1)).ravel()>0
+        if keep.any():
+            u,v=legacy.project(obj,k,block[keep].copy())
+            usage.append(u);unclosed.append(v)
+    if not usage: raise ValueError("No cells with detectable discovery genes")
     pd.concat(usage).to_csv(d/"usage.csv.gz",compression="gzip",index_label="cell")
     pd.concat(unclosed).to_csv(d/"unclosed_usage.csv.gz",compression="gzip",index_label="cell")
     pd.concat(usage).join(a.obs[["patient"]]).groupby("patient").mean().to_csv(d/"patient_usage.csv")
-    pd.DataFrame({f"P{i}":r.sort_values(ascending=False).head(50).index for i,r in score.iterrows()}).to_csv(d/"top50_genes.csv",index=False)
+    top={f"P{i}":r.sort_values(ascending=False).head(50).index.tolist() for i,r in score.iterrows()}
+    pd.DataFrame(top).to_csv(d/"top50_genes.csv",index=False)
+    expr=a.copy();sc.pp.normalize_total(expr,target_sum=1e4);sc.pp.log1p(expr)
+    for program,markers in top.items():
+        sc.tl.score_genes(expr,markers,score_name=program,random_state=args.seed)
+    expr.obs[list(top)].to_csv(d/"independent_scores.csv.gz",compression="gzip",index_label="cell")
+    expr.obs.groupby("patient",observed=True)[list(top)].mean().to_csv(d/"patient_independent_scores.csv")
+    pd.DataFrame({"cell":a.obs_names,"projected":a.obs_names.isin(pd.concat(usage).index)}).to_csv(d/"projection_coverage.csv",index=False)
     (d/"selection.json").write_text(json.dumps({"k":k,"grid":ks,"seed":args.seed,"cap":args.cap,"repeats":args.repeats},indent=2))
 if __name__=="__main__":main()

@@ -10,7 +10,20 @@ seed <- as.integer(args[4]); set.seed(seed)
 meta <- read.csv(file.path(out,"cells.csv"),row.names=1,check.names=FALSE)
 genes <- readLines(file.path(out,"genes.tsv"))
 hvg <- readLines(file.path(out,"hvg.tsv"))
-x <- as(readMM(file.path(out,"counts.mtx")),"CsparseMatrix")
+# Reconstruct the exact transposed counts in Matrix's compressed-column format.
+# Accept Matrix Market for runs already initialized with the older transfer.
+pointer_file <- file.path(out, "counts.p.bin")
+if (file.exists(pointer_file)) {
+  pointer <- readBin(pointer_file, "integer", n=nrow(meta)+1L, size=4L, endian="little")
+  entries <- tail(pointer, 1L)
+  indices <- readBin(file.path(out,"counts.i.bin"), "integer", n=entries, size=4L, endian="little")
+  values <- readBin(file.path(out,"counts.x.bin"), "integer", n=entries, size=4L, endian="little")
+  x <- Matrix::sparseMatrix(i=indices, p=pointer, x=as.numeric(values),
+                            dims=c(length(genes), nrow(meta)), index1=FALSE, repr="C")
+  rm(indices, values)
+} else {
+  x <- as(readMM(file.path(out,"counts.mtx")),"CsparseMatrix")
+}
 stopifnot(nrow(x)==length(genes),ncol(x)==nrow(meta),root %in% rownames(meta))
 rownames(x) <- genes; colnames(x) <- rownames(meta)
 gm <- data.frame(gene_short_name=genes,row.names=genes)

@@ -1,0 +1,17 @@
+alignment,position,node_a,node_b,cells_a,cells_b
+alignment000,0,4,7,228.0,380
+alignment000,1,3,2,301.0,513
+alignment001,0,4,7,228.0,380
+alignment001,1,0,5,1511.0,417
+alignment001,2,#,9,,216
+alignment001,3,#,10,,179
+alignment001,4,#,11,,86
+alignment002,0,4,7,228.0,380
+alignment002,1,0,5,1511.0,417
+alignment002,2,2,8,740.0,279
+alignment003,0,4,7,228.0,380
+alignment003,1,#,3,,508
+alignment003,2,#,0,,963
+alignment003,3,#,4,,430
+alignment003,4,1,1,1169.0,855
+alignment003,5,5,6,92.0,399

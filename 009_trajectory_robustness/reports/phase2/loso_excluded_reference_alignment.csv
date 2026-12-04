@@ -1,0 +1,18 @@
+held_out,status,n_common_genes,n_paths,alignment_cost,dtw_status,leaves_a,leaves_b,paired_leaf_paths,terminal_supported,direction_supported,reason
+P633,ok,743.0,4.0,8.05521602292899,not_requested,3.0,4.0,3.0,2.0,1.0,
+P647,not_evaluable,,,,,,,,,,Held-out individual fit did not meet the primary eligibility rule
+P653,ok,781.0,5.0,10.434524098208056,not_requested,3.0,5.0,1.0,1.0,1.0,
+P658,ok,747.0,5.0,7.606325158493604,not_requested,4.0,4.0,2.0,2.0,1.0,
+P660,ok,685.0,5.0,10.287113265670888,not_requested,3.0,5.0,3.0,2.0,1.0,
+P687,ok,443.0,3.0,7.882814893163042,not_requested,2.0,3.0,2.0,1.0,0.0,
+P698,ok,730.0,5.0,7.7196622513701,not_requested,4.0,5.0,4.0,1.0,1.0,
+P699,ok,809.0,4.0,6.804322033545368,not_requested,3.0,4.0,2.0,2.0,1.0,
+P704,ok,684.0,7.0,9.081011439885383,not_requested,4.0,6.0,3.0,1.0,0.0,
+P711,ok,688.0,4.0,12.778827631361374,not_requested,4.0,4.0,3.0,1.0,0.0,
+P714,not_evaluable,,,,,,,,,,Held-out individual fit did not meet the primary eligibility rule
+P721,ok,775.0,4.0,10.659095080197464,not_requested,2.0,4.0,1.0,0.0,0.0,
+P736,ok,812.0,5.0,8.971247945925612,not_requested,5.0,4.0,2.0,1.0,0.0,
+P737,ok,338.0,4.0,8.40630816094906,not_requested,1.0,4.0,0.0,0.0,0.0,
+P778,ok,729.0,4.0,9.386414015762403,not_requested,4.0,4.0,2.0,1.0,0.0,
+P802,ok,674.0,3.0,8.412638392441547,not_requested,2.0,3.0,2.0,0.0,0.0,
+P882,ok,803.0,5.0,7.53407737587491,not_requested,4.0,5.0,2.0,1.0,0.0,

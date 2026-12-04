@@ -19,7 +19,7 @@ IDHmut 胶质瘤中存在跨患者共享的连续转录状态与分支，现有 
 ## 统计及报告
 同一患者同源路径内比较 M3/Palantir 拟时序 Spearman，未匹配分支不计算全局相关替代；当前自动 summary 的全细胞相关仅诊断。用患者级分支支持率、LOSO保留率、Jaccard、终末谱 cosine、nUMI相关、患者等权区间；CAPITAL pairwise 矩阵不能将136对视为136个独立样本，使用患者级留一/重抽样。CAPITAL 配对路径必须检查 gap、端点是否真的为叶、双支是否一一对应、标记身份、节点细胞数及 DPT/DTW 曲线；对照随机根和打乱节点表达（保留树结构），报告校准；不宣称自动 match 即验证成功。
 预设探索性判据：重复重建/LOSO ≥80%保留同源分支，患者内路径rho中位≥0.6，Jaccard≥0.6，终末cosine≥0.8，方向一致≥80%；不是文献标准或显著性阈值。Grade 解盲后按 WHO2021 患者级（G2=8/G3=3/G4=6），复发分层，G3描述，BH；无方向与有方向结论分开。若不稳定则回退到状态程序而非强行维持 Y 形。
- 
+
 ## 正式原创文献及接口
 - Sugihara et al. Alignment of single-cell trajectory trees with CAPITAL. Nat Commun 2022. https://doi.org/10.1038/s41467-022-33681-3
 - Cao et al. Nature 2019. https://doi.org/10.1038/s41586-019-0969-x

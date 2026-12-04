@@ -8,6 +8,8 @@ from scipy.stats import spearmanr
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
+from loso_paths import rooted_paths
 HERE=Path(__file__).resolve().parent
 p=argparse.ArgumentParser()
 p.add_argument("--tag",default="baseline")
@@ -22,13 +24,23 @@ for scope in ("individual","pooled","loso"):
         row={"scope":scope,"run":d.name,**status}
         if (d/"cells.csv").exists():
             a=pd.read_csv(d/"cells.csv",index_col="cell")
+            # Report the root score and patient locally; omit barcode identifiers.
+            root=json.loads((d/"root.json").read_text())
+            row.update(root_cluster=root["cluster"], root_score=root["score"], root_patient=root["patient"])
             if (d/"monocle3_cells.csv").exists():
                 m=pd.read_csv(d/"monocle3_cells.csv",index_col="cell")
                 a=a.join(m.pseudotime.rename("m3"))
+                row["m3_finite_cells"]=int(np.isfinite(a.m3).sum())
                 row["m3_finite_fraction"]=np.isfinite(a.m3).mean()
+                row["m3_partitions"]=m.partition.nunique()
                 nodes=pd.read_csv(d/"monocle3_nodes.csv")
                 row["m3_leaves"]=int(nodes.degree.eq(1).sum())
                 row["m3_branchpoints"]=int(nodes.degree.gt(2).sum())
+                try:
+                    _, routes = rooted_paths(d)
+                    row["m3_occupied_rooted_leaves"]=len(routes)
+                except ValueError as error:
+                    row["m3_rooted_route_status"]=str(error)
             if (d/"palantir_cells.csv").exists():
                 b=pd.read_csv(d/"palantir_cells.csv",index_col="cell")
                 a=a.join(b.pseudotime.rename("palantir"))
@@ -64,8 +76,16 @@ if pairs:
                 mat.loc[r.patient_b,r.patient_a]=r.paired_leaf_paths
         mat.to_csv(out/(mode+"_paired_leaf_counts.csv"))
         fig,ax=plt.subplots(figsize=(9,8))
-        im=ax.imshow(mat.to_numpy(),cmap="viridis")
+        coverage = mat.to_numpy()
+        palette = plt.get_cmap("viridis").with_extremes(bad="#e7e9ed")
+        im=ax.imshow(np.ma.masked_invalid(coverage),cmap=palette,vmin=0)
         ax.set_xticks(range(len(ids)),ids,rotation=90);ax.set_yticks(range(len(ids)),ids)
-        ax.set_title("Aligned leaf paths (not validated homologous paths)")
-        fig.colorbar(im,ax=ax);fig.tight_layout()
+        if np.isfinite(coverage).any():
+            ax.set_title("Aligned leaf paths")
+            scale = fig.colorbar(im, ax=ax, label="Paired terminal paths")
+            scale.locator = MaxNLocator(integer=True)
+            scale.update_ticks()
+        else:
+            ax.set_title("Aligned leaf paths · no evaluable pairs")
+        fig.tight_layout()
         fig.savefig(out/(mode+"_paired_leaf_counts.png"),dpi=150);plt.close(fig)

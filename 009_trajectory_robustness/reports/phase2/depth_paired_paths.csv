@@ -1,0 +1,12 @@
+tag,cap,depth,no_thin,seed,cnv_only,hvg,alternate_root,base_leaf,fold_leaf,status,shared_cells,matched_cells,pooled_cells,fold_cells,jaccard,rho,retained
+depth_thinned,0,727,False,42,False,local,False,Y_10,Y_1,matched,19873,131,486,663,0.1286836935166994,0.0866225377675759,False
+depth_thinned,0,727,False,42,False,local,False,Y_11,Y_39,matched,19873,484,2923,797,0.1495673671199011,-0.0297631792436405,False
+depth_thinned,0,727,False,42,False,local,False,Y_114,Y_18,matched,19873,9,420,166,0.0155979202772963,0.7166666666666667,False
+depth_thinned,0,727,False,42,False,local,False,Y_132,Y_163,matched,19873,1681,4185,1834,0.3875057630244352,-0.7058995020941191,False
+depth_thinned,0,727,False,42,False,local,False,Y_163,Y_204,matched,19873,43,223,491,0.0640834575260804,-0.1935971005738447,False
+depth_thinned,0,727,False,42,False,local,False,Y_165,Y_94,matched,19873,933,2019,2378,0.2693418013856813,0.1762759912235797,False
+depth_thinned,0,727,False,42,False,local,False,Y_37,Y_191,matched,19873,17,801,732,0.0112137203166226,-0.5269607843137256,False
+depth_thinned,0,727,False,42,False,local,False,Y_43,Y_190,matched,19873,135,570,381,0.1654411764705882,0.3140717978733782,False
+depth_thinned,0,727,False,42,False,local,False,Y_5,Y_223,matched,19873,65,290,1071,0.0501543209876543,0.0178758741258741,False
+depth_thinned,0,727,False,42,False,local,False,Y_75,Y_103,matched,19873,57,345,843,0.0503978779840848,0.0639097744360902,False
+depth_thinned,0,727,False,42,False,local,False,Y_77,Y_144,matched,19873,1244,1626,1530,0.6506276150627615,0.5466550793146537,False

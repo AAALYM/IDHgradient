@@ -1,0 +1,137 @@
+patient_a,patient_b,status,reason
+P633,P647,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P653,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P658,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P660,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P687,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P698,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P699,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P704,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P711,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P714,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P721,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P736,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P737,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P778,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P802,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P633,P882,not_evaluable,P633: M3 unoccupied vertices; no silent contraction
+P647,P653,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P658,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P660,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P687,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P698,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P699,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P704,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P711,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P714,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P721,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P736,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P737,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P778,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P802,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P647,P882,not_evaluable,P647: Independent run was below the fitted-cell threshold
+P653,P658,not_evaluable,P653: M3 not a single tree
+P653,P660,not_evaluable,P653: M3 not a single tree
+P653,P687,not_evaluable,P653: M3 not a single tree
+P653,P698,not_evaluable,P653: M3 not a single tree
+P653,P699,not_evaluable,P653: M3 not a single tree
+P653,P704,not_evaluable,P653: M3 not a single tree
+P653,P711,not_evaluable,P653: M3 not a single tree
+P653,P714,not_evaluable,P653: M3 not a single tree
+P653,P721,not_evaluable,P653: M3 not a single tree
+P653,P736,not_evaluable,P653: M3 not a single tree
+P653,P737,not_evaluable,P653: M3 not a single tree
+P653,P778,not_evaluable,P653: M3 not a single tree
+P653,P802,not_evaluable,P653: M3 not a single tree
+P653,P882,not_evaluable,P653: M3 not a single tree
+P658,P660,not_evaluable,P658: M3 unoccupied vertices; no silent contraction
+P658,P687,not_evaluable,P658: M3 unoccupied vertices; no silent contraction
+P658,P698,not_evaluable,P658: M3 unoccupied vertices; no silent contraction
+P658,P699,not_evaluable,P658: M3 unoccupied vertices; no silent contraction
+P658,P704,not_evaluable,P658: M3 unoccupied vertices; no silent contraction
+P658,P711,not_evaluable,P658: M3 unoccupied vertices; no silent contraction
+P658,P714,not_evaluable,P658: M3 unoccupied vertices; no silent contraction
+P658,P721,not_evaluable,P658: M3 unoccupied vertices; no silent contraction
+P658,P736,not_evaluable,P658: M3 unoccupied vertices; no silent contraction
+P658,P737,not_evaluable,P658: M3 unoccupied vertices; no silent contraction
+P658,P778,not_evaluable,P658: M3 unoccupied vertices; no silent contraction
+P658,P802,not_evaluable,P658: M3 unoccupied vertices; no silent contraction
+P658,P882,not_evaluable,P658: M3 unoccupied vertices; no silent contraction
+P660,P687,not_evaluable,P660: M3 not a single tree
+P660,P698,not_evaluable,P660: M3 not a single tree
+P660,P699,not_evaluable,P660: M3 not a single tree
+P660,P704,not_evaluable,P660: M3 not a single tree
+P660,P711,not_evaluable,P660: M3 not a single tree
+P660,P714,not_evaluable,P660: M3 not a single tree
+P660,P721,not_evaluable,P660: M3 not a single tree
+P660,P736,not_evaluable,P660: M3 not a single tree
+P660,P737,not_evaluable,P660: M3 not a single tree
+P660,P778,not_evaluable,P660: M3 not a single tree
+P660,P802,not_evaluable,P660: M3 not a single tree
+P660,P882,not_evaluable,P660: M3 not a single tree
+P687,P698,not_evaluable,P687: M3 unoccupied vertices; no silent contraction
+P687,P699,not_evaluable,P687: M3 unoccupied vertices; no silent contraction
+P687,P704,not_evaluable,P687: M3 unoccupied vertices; no silent contraction
+P687,P711,not_evaluable,P687: M3 unoccupied vertices; no silent contraction
+P687,P714,not_evaluable,P687: M3 unoccupied vertices; no silent contraction
+P687,P721,not_evaluable,P687: M3 unoccupied vertices; no silent contraction
+P687,P736,not_evaluable,P687: M3 unoccupied vertices; no silent contraction
+P687,P737,not_evaluable,P687: M3 unoccupied vertices; no silent contraction
+P687,P778,not_evaluable,P687: M3 unoccupied vertices; no silent contraction
+P687,P802,not_evaluable,P687: M3 unoccupied vertices; no silent contraction
+P687,P882,not_evaluable,P687: M3 unoccupied vertices; no silent contraction
+P698,P699,not_evaluable,P698: M3 not a single tree
+P698,P704,not_evaluable,P698: M3 not a single tree
+P698,P711,not_evaluable,P698: M3 not a single tree
+P698,P714,not_evaluable,P698: M3 not a single tree
+P698,P721,not_evaluable,P698: M3 not a single tree
+P698,P736,not_evaluable,P698: M3 not a single tree
+P698,P737,not_evaluable,P698: M3 not a single tree
+P698,P778,not_evaluable,P698: M3 not a single tree
+P698,P802,not_evaluable,P698: M3 not a single tree
+P698,P882,not_evaluable,P698: M3 not a single tree
+P699,P704,not_evaluable,P699: M3 unoccupied vertices; no silent contraction
+P699,P711,not_evaluable,P699: M3 unoccupied vertices; no silent contraction
+P699,P714,not_evaluable,P699: M3 unoccupied vertices; no silent contraction
+P699,P721,not_evaluable,P699: M3 unoccupied vertices; no silent contraction
+P699,P736,not_evaluable,P699: M3 unoccupied vertices; no silent contraction
+P699,P737,not_evaluable,P699: M3 unoccupied vertices; no silent contraction
+P699,P778,not_evaluable,P699: M3 unoccupied vertices; no silent contraction
+P699,P802,not_evaluable,P699: M3 unoccupied vertices; no silent contraction
+P699,P882,not_evaluable,P699: M3 unoccupied vertices; no silent contraction
+P704,P711,not_evaluable,P704: M3 unoccupied vertices; no silent contraction
+P704,P714,not_evaluable,P704: M3 unoccupied vertices; no silent contraction
+P704,P721,not_evaluable,P704: M3 unoccupied vertices; no silent contraction
+P704,P736,not_evaluable,P704: M3 unoccupied vertices; no silent contraction
+P704,P737,not_evaluable,P704: M3 unoccupied vertices; no silent contraction
+P704,P778,not_evaluable,P704: M3 unoccupied vertices; no silent contraction
+P704,P802,not_evaluable,P704: M3 unoccupied vertices; no silent contraction
+P704,P882,not_evaluable,P704: M3 unoccupied vertices; no silent contraction
+P711,P714,not_evaluable,P711: M3 not a single tree
+P711,P721,not_evaluable,P711: M3 not a single tree
+P711,P736,not_evaluable,P711: M3 not a single tree
+P711,P737,not_evaluable,P711: M3 not a single tree
+P711,P778,not_evaluable,P711: M3 not a single tree
+P711,P802,not_evaluable,P711: M3 not a single tree
+P711,P882,not_evaluable,P711: M3 not a single tree
+P714,P721,not_evaluable,P714: Independent run was below the fitted-cell threshold
+P714,P736,not_evaluable,P714: Independent run was below the fitted-cell threshold
+P714,P737,not_evaluable,P714: Independent run was below the fitted-cell threshold
+P714,P778,not_evaluable,P714: Independent run was below the fitted-cell threshold
+P714,P802,not_evaluable,P714: Independent run was below the fitted-cell threshold
+P714,P882,not_evaluable,P714: Independent run was below the fitted-cell threshold
+P721,P736,not_evaluable,P721: M3 unoccupied vertices; no silent contraction
+P721,P737,not_evaluable,P721: M3 unoccupied vertices; no silent contraction
+P721,P778,not_evaluable,P721: M3 unoccupied vertices; no silent contraction
+P721,P802,not_evaluable,P721: M3 unoccupied vertices; no silent contraction
+P721,P882,not_evaluable,P721: M3 unoccupied vertices; no silent contraction
+P736,P737,not_evaluable,P736: M3 unoccupied vertices; no silent contraction
+P736,P778,not_evaluable,P736: M3 unoccupied vertices; no silent contraction
+P736,P802,not_evaluable,P736: M3 unoccupied vertices; no silent contraction
+P736,P882,not_evaluable,P736: M3 unoccupied vertices; no silent contraction
+P737,P778,not_evaluable,P737: M3 unoccupied vertices; no silent contraction
+P737,P802,not_evaluable,P737: M3 unoccupied vertices; no silent contraction
+P737,P882,not_evaluable,P737: M3 unoccupied vertices; no silent contraction
+P778,P802,not_evaluable,P778: M3 unoccupied vertices; no silent contraction
+P778,P882,not_evaluable,P778: M3 unoccupied vertices; no silent contraction
+P802,P882,not_evaluable,P802: M3 unoccupied vertices; no silent contraction

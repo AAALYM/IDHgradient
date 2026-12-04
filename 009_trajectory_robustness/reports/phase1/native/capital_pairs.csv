@@ -1,0 +1,137 @@
+patient_a,patient_b,status,reason,n_common_genes,n_paths,alignment_cost,dtw_status,leaves_a,leaves_b,paired_leaf_paths
+P633,P647,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P633,P653,ok,,576.0,3.0,7.244525663983389,not_requested,3.0,3.0,1.0
+P633,P658,ok,,551.0,4.0,6.084298361990514,not_requested,3.0,4.0,3.0
+P633,P660,ok,,436.0,4.0,6.260483063628726,not_requested,3.0,3.0,2.0
+P633,P687,ok,,395.0,3.0,4.029025445384399,not_requested,3.0,2.0,2.0
+P633,P698,ok,,512.0,4.0,6.804341648508013,not_requested,3.0,4.0,3.0
+P633,P699,ok,,602.0,3.0,4.967249113541138,not_requested,3.0,3.0,2.0
+P633,P704,ok,,473.0,5.0,7.859687197538561,not_requested,3.0,4.0,2.0
+P633,P711,ok,,478.0,4.0,10.687825196854057,not_requested,3.0,4.0,2.0
+P633,P714,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P633,P721,ok,,565.0,3.0,7.570084228312814,not_requested,3.0,2.0,0.0
+P633,P736,ok,,518.0,5.0,8.067370551101094,not_requested,3.0,5.0,3.0
+P633,P737,ok,,252.0,3.0,5.12958852811107,not_requested,3.0,1.0,0.0
+P633,P778,ok,,487.0,4.0,6.76192792862077,not_requested,3.0,4.0,2.0
+P633,P802,ok,,498.0,4.0,4.512993069096588,not_requested,3.0,2.0,1.0
+P633,P882,ok,,558.0,4.0,6.457223629917895,not_requested,3.0,4.0,1.0
+P647,P653,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P658,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P660,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P687,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P698,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P699,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P704,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P711,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P714,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P721,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P736,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P737,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P778,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P802,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P647,P882,not_evaluable,P647: Independent run was below the fitted-cell threshold,,,,,,,
+P653,P658,ok,,517.0,5.0,9.252183899519457,not_requested,3.0,4.0,2.0
+P653,P660,ok,,508.0,3.0,7.186572906742076,not_requested,3.0,3.0,2.0
+P653,P687,ok,,318.0,3.0,8.399695328168807,not_requested,3.0,2.0,2.0
+P653,P698,ok,,545.0,4.0,10.182631217307463,not_requested,3.0,4.0,1.0
+P653,P699,ok,,600.0,3.0,7.209157798801204,not_requested,3.0,3.0,2.0
+P653,P704,ok,,554.0,4.0,9.854796918310647,not_requested,3.0,4.0,2.0
+P653,P711,ok,,595.0,4.0,9.92948199388579,not_requested,3.0,4.0,3.0
+P653,P714,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P653,P721,ok,,506.0,3.0,8.962615859580083,not_requested,3.0,2.0,2.0
+P653,P736,ok,,543.0,5.0,9.226974302646571,not_requested,3.0,5.0,2.0
+P653,P737,ok,,207.0,3.0,9.106875212443468,not_requested,3.0,1.0,1.0
+P653,P778,ok,,509.0,4.0,7.520194080391071,not_requested,3.0,4.0,3.0
+P653,P802,ok,,459.0,3.0,8.175960959356537,not_requested,3.0,2.0,2.0
+P653,P882,ok,,616.0,4.0,6.621841553201234,not_requested,3.0,4.0,2.0
+P658,P660,ok,,503.0,5.0,7.730295837865987,not_requested,4.0,3.0,1.0
+P658,P687,ok,,328.0,4.0,5.802580054987061,not_requested,4.0,2.0,2.0
+P658,P698,ok,,486.0,4.0,6.586080907800341,not_requested,4.0,4.0,4.0
+P658,P699,ok,,561.0,4.0,7.194941859491493,not_requested,4.0,3.0,2.0
+P658,P704,ok,,462.0,4.0,9.176593989979429,not_requested,4.0,4.0,3.0
+P658,P711,ok,,509.0,6.0,10.411270450139412,not_requested,4.0,4.0,2.0
+P658,P714,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P658,P721,ok,,592.0,4.0,7.990478579705149,not_requested,4.0,2.0,2.0
+P658,P736,ok,,586.0,6.0,8.056285512814167,not_requested,4.0,5.0,2.0
+P658,P737,ok,,256.0,4.0,6.480620872695393,not_requested,4.0,1.0,1.0
+P658,P778,ok,,549.0,4.0,7.8119582258513,not_requested,4.0,4.0,3.0
+P658,P802,ok,,502.0,4.0,5.567859036588539,not_requested,4.0,2.0,2.0
+P658,P882,ok,,588.0,5.0,8.036755752610024,not_requested,4.0,4.0,3.0
+P660,P687,ok,,249.0,4.0,5.658647544579647,not_requested,3.0,2.0,1.0
+P660,P698,ok,,447.0,4.0,9.424482300026977,not_requested,3.0,4.0,3.0
+P660,P699,ok,,450.0,3.0,6.579812066228669,not_requested,3.0,3.0,3.0
+P660,P704,ok,,496.0,4.0,7.294823810172348,not_requested,3.0,4.0,2.0
+P660,P711,ok,,462.0,4.0,9.247894552275248,not_requested,3.0,4.0,3.0
+P660,P714,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P660,P721,ok,,523.0,3.0,6.269568127922174,not_requested,3.0,2.0,1.0
+P660,P736,ok,,618.0,5.0,6.731678463810926,not_requested,3.0,5.0,2.0
+P660,P737,ok,,218.0,3.0,5.11445347579477,not_requested,3.0,1.0,1.0
+P660,P778,ok,,576.0,4.0,5.628109367261986,not_requested,3.0,4.0,3.0
+P660,P802,ok,,433.0,3.0,5.21907819100849,not_requested,3.0,2.0,2.0
+P660,P882,ok,,522.0,4.0,5.91830012102157,not_requested,3.0,4.0,3.0
+P687,P698,ok,,299.0,4.0,7.47445489343022,not_requested,2.0,4.0,2.0
+P687,P699,ok,,363.0,3.0,4.288390538638202,not_requested,2.0,3.0,2.0
+P687,P704,ok,,276.0,4.0,7.174575604861863,not_requested,2.0,4.0,2.0
+P687,P711,ok,,287.0,4.0,10.332477779660106,not_requested,2.0,4.0,2.0
+P687,P714,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P687,P721,ok,,350.0,2.0,6.161961898644702,not_requested,2.0,2.0,0.0
+P687,P736,ok,,304.0,5.0,8.549887562984054,not_requested,2.0,5.0,2.0
+P687,P737,ok,,320.0,2.0,2.0061903993626418,not_requested,2.0,1.0,1.0
+P687,P778,ok,,277.0,4.0,6.870758975905392,not_requested,2.0,4.0,2.0
+P687,P802,ok,,344.0,2.0,3.9527970728893904,not_requested,2.0,2.0,2.0
+P687,P882,ok,,342.0,4.0,7.455111721406863,not_requested,2.0,4.0,2.0
+P698,P699,ok,,559.0,5.0,7.866274973286458,not_requested,4.0,3.0,1.0
+P698,P704,ok,,493.0,5.0,10.681829435519152,not_requested,4.0,4.0,2.0
+P698,P711,ok,,510.0,6.0,12.826877603374,not_requested,4.0,4.0,2.0
+P698,P714,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P698,P721,ok,,520.0,4.0,10.137897399563345,not_requested,4.0,2.0,2.0
+P698,P736,ok,,527.0,6.0,10.749492060072184,not_requested,4.0,5.0,3.0
+P698,P737,ok,,228.0,4.0,8.397933249248979,not_requested,4.0,1.0,1.0
+P698,P778,ok,,440.0,4.0,9.202754070647076,not_requested,4.0,4.0,3.0
+P698,P802,ok,,473.0,4.0,7.768089757622967,not_requested,4.0,2.0,2.0
+P698,P882,ok,,519.0,4.0,9.338899829257052,not_requested,4.0,4.0,4.0
+P699,P704,ok,,525.0,4.0,6.568762938384451,not_requested,3.0,4.0,2.0
+P699,P711,ok,,533.0,4.0,10.538008198005429,not_requested,3.0,4.0,2.0
+P699,P714,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P699,P721,ok,,553.0,3.0,6.37864645184543,not_requested,3.0,2.0,1.0
+P699,P736,ok,,588.0,6.0,8.80991349443615,not_requested,3.0,5.0,2.0
+P699,P737,ok,,249.0,3.0,5.374010676074535,not_requested,3.0,1.0,0.0
+P699,P778,ok,,465.0,4.0,6.962034566404699,not_requested,3.0,4.0,3.0
+P699,P802,ok,,522.0,3.0,4.975621422328199,not_requested,3.0,2.0,2.0
+P699,P882,ok,,598.0,5.0,6.975502440977622,not_requested,3.0,4.0,1.0
+P704,P711,ok,,535.0,4.0,9.475202642818266,not_requested,4.0,4.0,3.0
+P704,P714,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P704,P721,ok,,513.0,4.0,6.709278436464402,not_requested,4.0,2.0,2.0
+P704,P736,ok,,504.0,5.0,8.829118291661342,not_requested,4.0,5.0,4.0
+P704,P737,ok,,195.0,4.0,7.860006817131109,not_requested,4.0,1.0,1.0
+P704,P778,ok,,451.0,5.0,7.186402573746564,not_requested,4.0,4.0,2.0
+P704,P802,ok,,458.0,4.0,6.800953774117386,not_requested,4.0,2.0,1.0
+P704,P882,ok,,493.0,4.0,7.519908530593631,not_requested,4.0,4.0,4.0
+P711,P714,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P711,P721,ok,,487.0,4.0,9.853575906458577,not_requested,4.0,2.0,1.0
+P711,P736,ok,,504.0,5.0,11.169403404411732,not_requested,4.0,5.0,3.0
+P711,P737,ok,,196.0,4.0,10.69981826521438,not_requested,4.0,1.0,1.0
+P711,P778,ok,,481.0,5.0,10.129321831969934,not_requested,4.0,4.0,1.0
+P711,P802,ok,,410.0,4.0,10.126358473717312,not_requested,4.0,2.0,1.0
+P711,P882,ok,,536.0,4.0,9.765671739920544,not_requested,4.0,4.0,3.0
+P714,P721,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P714,P736,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P714,P737,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P714,P778,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P714,P802,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P714,P882,not_evaluable,P714: Independent run was below the fitted-cell threshold,,,,,,,
+P721,P736,ok,,594.0,5.0,8.604127944186695,not_requested,2.0,5.0,2.0
+P721,P737,ok,,267.0,2.0,5.112629900368026,not_requested,2.0,1.0,0.0
+P721,P778,ok,,559.0,4.0,6.878921917847762,not_requested,2.0,4.0,1.0
+P721,P802,ok,,526.0,2.0,5.07888420148927,not_requested,2.0,2.0,1.0
+P721,P882,ok,,589.0,4.0,7.476145272169807,not_requested,2.0,4.0,2.0
+P736,P737,ok,,310.0,5.0,8.669170356557897,not_requested,5.0,1.0,1.0
+P736,P778,ok,,598.0,5.0,7.085620084457327,not_requested,5.0,4.0,4.0
+P736,P802,ok,,544.0,5.0,8.456093245415257,not_requested,5.0,2.0,2.0
+P736,P882,ok,,590.0,5.0,7.62997472748654,not_requested,5.0,4.0,2.0
+P737,P778,ok,,229.0,4.0,6.784622497639384,not_requested,1.0,4.0,1.0
+P737,P802,ok,,294.0,2.0,4.618989417538627,not_requested,1.0,2.0,0.0
+P737,P882,ok,,249.0,4.0,7.639650488745692,not_requested,1.0,4.0,1.0
+P778,P802,ok,,424.0,4.0,5.991490187420524,not_requested,4.0,2.0,2.0
+P778,P882,ok,,505.0,4.0,7.056333651870493,not_requested,4.0,4.0,2.0
+P802,P882,ok,,494.0,4.0,7.4630448584670335,not_requested,2.0,4.0,2.0

@@ -1,0 +1,13 @@
+{
+  "native": {
+    "ok": 105,
+    "not_evaluable": 31
+  },
+  "m3": {
+    "not_evaluable": 136
+  },
+  "euclidean": {
+    "ok": 105,
+    "not_evaluable": 31
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "ok",
+  "n_common_genes": 510,
+  "n_paths": 6,
+  "alignment_cost": 12.826877603374001,
+  "dtw_status": "ok",
+  "leaves_a": 4,
+  "leaves_b": 4,
+  "paired_leaf_paths": 2
+}

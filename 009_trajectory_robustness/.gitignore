@@ -1,3 +1,8 @@
 results/
 .venv/
 __pycache__/
+.R/
+.mamba/
+.capital-env/
+.runtime-cache/
+*.log

@@ -1,0 +1,2 @@
+scope,run,status,n,components,palantir_kernel_components,palantir_path_components,palantir,monocle3,root_cluster,root_score,m3_finite_cells,m3_finite_fraction,m3_partitions,m3_leaves,m3_branchpoints,m3_occupied_rooted_leaves,palantir_nonroot_terminals
+pooled,pooled,fit_complete,25944,1,1,1,ok,ok,0,2.9577111714765247,19993,0.7706213382670367,7,27,13,11,4

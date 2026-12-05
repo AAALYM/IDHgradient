@@ -1,21 +1,23 @@
 # 011 · Program–trajectory integration and Grade-independent prognosis
 
 ## 目标
-在统一谱系注释基础上识别 Grade 偏好的 cNMF 程序，并检验它们在 Grade-blind Monocle3 和 Palantir 轨迹上的分布。随后发现同级别内部的高级别样患者，提取可在 bulk RNA 和蛋白组测量的分子特征，验证预后并筛选关键代表基因及 hub。不得把 Grade 横断面关系描述为真实纵向进展或因果。
+IDHmut glioma 随病理 Grade 升高，恶性及微环境细胞发生哪些功能程序与转录状态重塑？哪些分支依赖性及拟时序动态基因能够反映这种 Grade 相关状态差异，并在独立蛋白组、同级别患者及生存队列中获得支持？
+HPS/HTS 降为患者级辅助表型，不再作为唯一发现入口。基因动态是发现主线，cNMF是功能解释，Grade是临床关联，蛋白是独立测量支持，生存是临床价值验证。
 
-## 执行顺序与停止条件
-| 步骤 | 输入 | 核心输出 | 判定 |
-|---|---|---|---|
-| 01 Cohort/QC | 001/002 原始 counts、临床 manifest | cohort_audit、lineage_patient_fractions、CNV/marker 检查 | 唯一患者/标本映射，区分原发复发、WHO2021 与组织学分级 |
-| 02 Programs | 010 counts 与 cNMF 权重、usage | program_catalog、patient_program_features、program_grade | Grade-blind 谱；身份与活动分开，病人等权 |
-| 03 Trajectory | 02 谱系 counts（不使用 Grade、usage 定根或拟合） | root audit、两算法轨迹、患者占据矩阵 | 重新运行 010 的 G2-root 轨迹；不强制 Y 形 |
-| 04 Integration | 同细胞 ID 的 usage 和轨迹 | program_region_enrichment、GAM、患者内/间分解 | 两算法支持及反例；不以单调拟时序为强制条件 |
-| 05 Phenotype | 患者特征矩阵 | HPS/HTS、LOPO、G2 outliers | 训练/评价患者隔离，连续为主，不强分 8 人为四组 |
-| 06 Signatures | 患者级 lineage pseudobulk、配对 bulk/蛋白 | signed RNA signature、蛋白复核、映射性能 | 防止评分-基因自证；无法预测 HTS 时不称轨迹 signature |
-| 07 Prognosis | TCGA、CGGA 独立 IDHmut 生存队列 | G2-only / all-grade Cox、增量性能、验证 | 冻结权重、独立验证，不在验证集优化阈值 |
-| 08 Key genes | 前述证据及大队列共表达 | candidate evidence table、模块/hub、实验优先级 | 代表基因 ≠ hub ≠ 因果驱动 |
+## 新执行顺序
+| 步骤 | 核心任务 | 输出 |
+|---|---|---|
+| 01 | 核对谱系、恶性身份及临床 | cohort audit |
+| 02 | 分谱系 cNMF 与 Grade 偏好 | program_grade |
+| 03 | Grade-blind 两算法轨迹 | trajectory_grade、区域占据 |
+| 04 | 全基因组动态基因与分支差异 | dynamic_gene_tests |
+| 05 | 动态基因与Grade区域/表达、cNMF、独立蛋白整合 | dynamic_gene_evidence、shortlist |
+| 06 | 候选曲线/导数、独立单细胞验证；患者表型和冻结signature | gene_spline_derivatives、signature |
+| 07 | 同级别生存验证及WGCNA | Cox、候选hub |
 
-## 当前状态
+优先运行新增动态模块，不重建已成功轨迹，不重算cNMF。详细方法见 [DYNAMIC_GENES.md](DYNAMIC_GENES.md)。所有新结果使用独立 dynamic_genes 子目录，不覆盖 phase1_final 或 phase2_external。
+
+## 已完成的旧版结果（保留，不代表新版动态基因发现）
 - 010 的 cNMF counts、usage 和临床映射已复用；没有重新拟合 cNMF。
 - Tumor、Myeloid、Oligodendrocytes 的 Grade-blind Monocle3 和 Palantir raw/adjusted 轨迹已运行，12 个拟合成功；Lymphocyte 与 B_cells 不强行拟合。
 - 患者级程序、轨迹占据、Grade 关联、区域分解、GAM、HPS/HTS、探索性基因模型和 PXD056311 蛋白方向复核已运行。详细边界与结果见 `reports/phase1_final/report_zh.md`。
@@ -28,7 +30,7 @@
 本项目计算固定使用 `C:\IDHgradient` 数据根目录、此仓库检出的 `011_grade_program_trajectory_prognosis`、`C:\IDHgradient\009_trajectory_robustness\.venv` Python 环境，以及 `C:\VisiumHD\r\envs\seurat6` 中已存在的 R 运行时。路径集中定义在 `runtime_paths.py`，版本记录在 `RUNTIME_LOCK.tsv`；通过 `run_011.ps1` 启动时会拒绝不匹配的解释器路径。R 临时文件和附加包库位于既有 VisiumHD R 环境下的 `tmp_011_phase1`，不创建新环境。普通 PowerShell 是本机执行入口；不使用 sandbox。010/results 中 counts、usage 及蛋白大文件不在 GitHub，不能以压缩汇总表代替。新输出写入 011/results，提交轻量 reports、脚本和方法。根据用户要求，本轮不计算 SHA256。详见 [CODEX](CODEX.md)、[METHODS](METHODS.md)、[SCHEMA](SCHEMA.md)。
 
 ## 核心脚本与命令
-见 [RUNBOOK.md](RUNBOOK.md)。首个里程碑为真实患者级程序矩阵、区域分布、区域程序关联及 HPS/HTS 图。共享参考留一权重是探索性结果，完整LOPO需另行实现。
+见 [RUNBOOK.md](RUNBOOK.md)。新版首个里程碑为全基因组动态检验、Grade区域偏好、分层候选及代表基因曲线；旧版患者矩阵与HPS/HTS继续复用。共享参考留一权重是探索性结果，完整LOPO需另行实现。
 
 ## Figure 5B / 5F 可视化
 详见 [RUNBOOK](RUNBOOK.md)：`run_011.ps1 -Section plots` 使用实际 Monocle3 几何绘制5B，并按真实根至叶路径绘制5F三次样条表达动态。旧拟合无几何时仍可绘制5F。

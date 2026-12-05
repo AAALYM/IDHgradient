@@ -1,16 +1,7 @@
-# Codex 执行任务（按顺序，禁止生成模拟结果代替真实计算）
-1. 只在本分支开发；不合并 main、不改原始输入。确认已有 R/Python 路径、版本、包及本地010/results；环境不足记录并修复现有环境，不重复新建。输出 inputs_manifest.tsv（路径、hash、shape、状态）。
-2. 审查 001/002 注释、CNV、患者映射、原发复发、WHO2021分型；复用010 cNMF和蛋白冻结结果，输出患者特征、程序目录及Grade偏好。若本地结果缺失按010的 prepare/cnmf_lineage重算，避免覆盖。
-3. 用 trajectory_grade_blind.py 原型执行 Tumor、Myeloid 和 Oligodendrocytes raw/adjusted（每次新目录，记录版本）；T/NK先验证并拆分，不盲目用混合根；根规则不得使用Grade。旧010轨迹仅用于历史参考，不复用正式HTS。核对实际root、覆盖和R/Python失败日志，修正脚本直到有可用真实结果。保存共享区域、跨算法映射与 Grade 解盲结果。
-4. 编写 011 程序-轨迹整合脚本：患者级共同bin、GAM、程序在高Grade区域内富集、同区域活性及组成/活性分解；同时报告不一致。对周期基因排除、CNV和raw/adjusted敏感性单列。
-5. 编写 HPS/HTS 训练/投射/LOPO脚本，分谱系、分算法、连续优先。无可靠持出轨迹映射则明确 transductive，不能伪装独立预测。先生成8名G2的真实患者散点及不确定性，不能强行分类。报告所有患者及原发子集；原发G4不足即不可估计。
-6. 以评分关联做患者级 pseudobulk、定义基因区分、独立数据重复，冻结可迁移 signatures。先核查 paired bulk 是否存在，不存在则仅pseudobulk验证并标记。独立蛋白用 008/010/PXD 外部验证并区分层级。
-7. 下载/整理 TCGA CGGA 真实生存数据后，按METHODS执行连续 Cox 与外部验证。没有合格队列、Grade或OS事件不足时，停止相应检验并列出缺失项。WGCNA在足够大独立队列，最后做候选证据表。
-8. 主图仅保留：谱系组成、程序Grade偏好、M3/Palantir轨迹按Grade与程序上色、动态曲线、患者HPS/HTS散点、RNA–蛋白方向、独立队列Cox forest/KM、候选证据热图。其余图留本地。提交脚本、版本、主图、患者汇总和中文实验报告；报告区分 completed/failed/not_evaluable/planned。
-**首个里程碑：真实 patient_program_features + patient_trajectory_occupancy + phenotype_scores + Grade2分布图。** 后续才启动大队列生存与hub筛选。不得以脚本提交、exit code或旧图代替真实运行。
-
-## 已提交脚本后的执行要求
-优先按 [RUNBOOK](RUNBOOK.md) 运行现有代码，而非重写。先 compileall、test_scoring.py、核对本地输入与环境，修复真实运行错误。当前共享参考 LOPO 仅权重拟合；完整训练折内轨迹/cNMF重建与外部投射仍需开发。不得将未完成的生存、蛋白、网络验证标为已完成。核心阶段依赖外部队列整理后执行。
-
-## Figure 5B / 5F 绘图任务
-执行 RUNBOOK 新增绘图入口，使用真实拟时序、表达与轨迹。优先从已有拟合/匹配 CDS 复用坐标；5F 不需重新建树。逐路径核查曲线、患者覆盖、置信带、基因缺失、plot_status.json/fig5f_status.tsv；提交核心图和真实状态表，不使用模拟数据替代。
+# Codex 执行任务（新版：动态基因发现优先）
+1. 保留 phase1_final、phase2_external、现有cNMF/Grade-blind轨迹与环境；读取 README、DYNAMIC_GENES、RUNBOOK、SCHEMA。核对真实Tag及数据路径、临床分组；不重复环境、不计算SHA256、不覆盖结果。
+2. 先 compileall 与 test_dynamic.py，运行真实数据的 -Section dynamic，all和primary分开，检查每个算法/路径/患者/窗口支持及失败原因。若数据不足标not_evaluable，不强行合并路径。
+3. 从动态检验提取持续升降、暂态、分支水平、分支形状基因；报告各家族FDR、效应及患者同向性；Grade偏好区域、同窗口表达、整体表达分别关联。输出基因清单及证据分层，不只报告增殖或预设基因。
+4. 对真实shortlist中的代表基因运行gene_spline_derivative.py和Fig5F图；核对患者覆盖、表达曲线、导数、置信区间、跨算法区域匹配。必要时进一步实现真正tradeSeq/graph_test验证，禁止称当前患者对比为BEAM原生函数。
+5. 独立CARE、蛋白验证方向；明确蛋白未测与不显著。冻结Grade相关动态signature（不使用生存选基因），在独立数据验证映射后再做G2-only及全级别生存；HPS/HTS辅助，保留既有阴性结果。WGCNA和单基因Cox为下游候选支持。
+6. 提交轻量汇总、状态、核心图片和新中文报告；不把旧报告改成新版结果，不上传大矩阵，不合并main。首个里程碑为真实dynamic_gene_tests、dynamic_gene_evidence、dynamic_gene_shortlist及实际候选曲线。若无候选明确报告。

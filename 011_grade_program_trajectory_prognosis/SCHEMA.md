@@ -21,3 +21,11 @@
 
 ## 当前实现补充
 见 RUNBOOK：clinical.tsv、pseudobulk/{lineage}.tsv.gz（患者×原始基因计数）、trajectory_grade.tsv、patient_region_program.tsv、regional_grade_decomposition.tsv、cross_algorithm/*.tsv、fold_models.json、gene_model_status.tsv、survival_status.tsv、frozen_validation_performance.tsv。当前实际文件按 results/<tag>/analysis_<scope>/ 子目录保存，不自动上传。逐步补齐目标schema中的临床审核、输入版本、真实独立验证列；缺失字段不可伪造。
+
+## 新动态基因模块
+- dynamic_gene_tests.tsv.gz：lineage, method, fit_id, route, contrast, test_family, gene, effect, p, q, ci_low, ci_high, direction_consistency, n_patients。
+- dynamic_grade_preference.tsv：同前六个路径键（不含gene），occupancy_grade_effect, occupancy_grade_p, occupancy_grade_q, n_low,n_high。
+- dynamic_grade_expression.tsv.gz：lineage,method,fit_id,route,window,gene,grade_effect,grade_p,grade_q,n_low,n_high。
+- dynamic_status.tsv：各路径/分支对的支持与不可估计状态；dynamic_occupancy.tsv.gz：patient_id,phase,occupancy及路径键。
+- dynamic_gene_evidence.tsv.gz：保留动态检验键，Grade支持、cNMF归属、蛋白检测/方向、tier、跨算法支持；dynamic_gene_shortlist.tsv为谱系×基因汇总。
+- gene_spline_derivatives.tsv.gz：gene,route,method,pseudotime,mean,lower,upper,derivative,derivative_lower,derivative_upper,direction,n_patients,n_boot。

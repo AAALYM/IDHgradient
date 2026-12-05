@@ -1,4 +1,6 @@
-# 统计方法与分析口径（预注册式执行设计，未运行）
+# 统计方法与分析口径（基础流程及新版补充）
+
+**主线变更：** [DYNAMIC_GENES.md](DYNAMIC_GENES.md) 为新版主要发现模块，插入第4节后、第5节前。第5–8节患者评分及生存为下游验证；旧版结果保留。
 
 ## 1. 队列与谱系
 使用 WHO CNS5 重编码；主分析初诊/原发 IDHmut astrocytoma，1p/19q 共缺失 oligodendroglioma 单列；原发复发分层，复发样本不得当独立初诊。CDKN2A/B 纯合缺失的 astrocytoma 按 Grade 4；缺失基因型记录 unknown，不视为阴性。17 人（8/3/6）探索队列不能支持高维模型；如原发 G4 太少，报告不可估计，外部 CARE 等补充。保留全候选与 CNV 支持子集，排除 doublet/混合谱系，T/NK、microglia/monocyte 在足够覆盖时分层。每名患者一票；同患者重复标本按预设规则合并或分层。

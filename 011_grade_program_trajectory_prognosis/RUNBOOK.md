@@ -64,3 +64,15 @@ candidate_evidence支持 --hubs 与 --gene-survival（需独立单基因Cox表�
 & $Py "$S/plot_trajectory_fig5b.py" --fit "$S/results/blind_v1/Tumor/trajectory_adjusted" --counts-root $C --lineage Tumor --genes UBE2C TOP2A NUSAP1 BIRC5 CDK1 CCNB2 --kind 5f --out "$S/results/blind_v1/Tumor/trajectory_adjusted/fig5f_selected"
 ```
 输出 `fig5_v1_both/` 或 `fig5_v1_5f/`：01_pseudotime、02_grade、03_usage_P*、05_fig5b_P*、06_fig5f_all_finite_P*、06_fig5f_leaf_*_P*、fig5f_curves.tsv、fig5f_patient_bins.tsv.gz、fig5f_status.tsv、plot_status.json。PNG 600 dpi、PDF/SVG（散点栅格化、文字和线条可编辑）。不覆盖既有结果；本次提交仅实现代码，真实数据与图需在现有本地环境验收。
+
+## 新版：动态基因为主的研究流程
+见 [DYNAMIC_GENES.md](DYNAMIC_GENES.md)。直接复用真实011拟合；先确认实际本地Tag，不假定示例blind_v1是实际目录。无需重跑cNMF、HPS或HTS。保留旧输出。
+```powershell
+& $Py -m compileall $S
+& $Py "$S/test_dynamic.py"
+& "$S/run_011.ps1" -CountsRoot $C -Python $Py -Rscript $R -Tag $Tag -Scope all -Section dynamic
+& "$S/run_011.ps1" -CountsRoot $C -Python $Py -Rscript $R -Tag $Tag -Scope primary -Section dynamic
+# 候选必须来自实际shortlist；下面的 $Genes 由实际结果指定，不预设基因
+& $Py "$S/gene_spline_derivative.py" --counts-root $C --fit "$S/results/$Tag/Tumor/trajectory_adjusted" --lineage Tumor --method M3 --genes $Genes --out "$S/results/$Tag/analysis_all/dynamic_genes/spline_selected"
+```
+输出位于 results/<tag>/analysis_<scope>/dynamic_genes，证据表在 evidence/。先检查dynamic_status.tsv及每个对比覆盖，再报告动态与Grade证据、候选及蛋白检测缺失。已有Fig5F支持自选实际候选。动态筛选不自动生成预后签名；在独立队列明确方向、验证迁移后再用既有signatures.py和survival.R。若旧Tag文件缺失，应恢复正确本地路径而非新建环境。当前新增代码尚未本地运行验收。

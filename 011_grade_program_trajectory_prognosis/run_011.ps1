@@ -2,7 +2,7 @@ param(
   [Parameter(Mandatory=$true)][string]$CountsRoot,
   [Parameter(Mandatory=$true)][string]$Python,
   [Parameter(Mandatory=$true)][string]$Rscript,
-  [ValidateSet('trajectory','plots','features','phenotype','genes','all')][string]$Section='all',
+  [ValidateSet('trajectory','plots','features','dynamic','phenotype','genes','all')][string]$Section='all',
   [ValidateSet('all','primary')][string]$Scope='all',
   [string]$Tag='baseline',
   [string[]]$Lineages=@('Tumor','Myeloid','Oligodendrocytes')
@@ -90,6 +90,16 @@ if($Section -in @('features','all')){
     Run $Python @((Join-Path $Here 'regional_decomposition.py'),'--features',(Join-Path $Out 'features'),'--out',(Join-Path $Out 'integration'))
     RunRExchange (Join-Path $Here 'program_gam.R') @($regional) @() (Join-Path $Out 'integration') 'program_gam'
   }
+}
+# New discovery stage: existing Grade-blind fits, no re-fitting or HPS dependency.
+if($Section -in @('dynamic','all')){
+  $dyn=Join-Path $Out 'dynamic_genes'
+  if(Test-Path $dyn){throw "Existing dynamic output $dyn; archive locally before rerun"}
+  Run $Python (@((Join-Path $Here 'trajectory_genes.py'),'--counts-root',$CountsRoot,'--tag',$Tag,'--scope',$Scope,'--out',$dyn,'--lineages')+$Lineages)
+  $protein=Join-Path (Split-Path $Here -Parent) '010_grade_multilineage/reports/external_validation/pxd056311_grade_comparison.csv'
+  $argsEvidence=@((Join-Path $Here 'dynamic_gene_evidence.py'),'--dynamic',$dyn,'--counts-root',$CountsRoot,'--out',(Join-Path $dyn 'evidence'))
+  if(Test-Path $protein){$argsEvidence+=@('--protein',$protein)}
+  Run $Python $argsEvidence
 }
 if($Section -in @('phenotype','all')){
   if(Test-Path (Join-Path $Out 'phenotype')){throw 'Existing phenotype output'}

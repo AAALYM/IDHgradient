@@ -1,0 +1,6 @@
+signature	gene	direction	weight	scale_rule	training_cohort	version
+Tumor_HTS_M3_trajectory_adjusted_G2	DHRS2	-1.0	1.0	within_sample_rank_signed	CGGA_IDH_A_scRNA_discovery	phase1_corrected
+Tumor_HTS_M3_trajectory_adjusted_G2	DEFB119	-1.0	1.0	within_sample_rank_signed	CGGA_IDH_A_scRNA_discovery	phase1_corrected
+Tumor_HTS_M3_trajectory_adjusted_G2	AC018680.1	-1.0	1.0	within_sample_rank_signed	CGGA_IDH_A_scRNA_discovery	phase1_corrected
+Tumor_HTS_M3_trajectory_adjusted_G2	MS4A13	-1.0	1.0	within_sample_rank_signed	CGGA_IDH_A_scRNA_discovery	phase1_corrected
+Tumor_HTS_M3_trajectory_adjusted_G2	TSPAN6	1.0	1.0	within_sample_rank_signed	CGGA_IDH_A_scRNA_discovery	phase1_corrected

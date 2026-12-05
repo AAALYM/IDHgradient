@@ -1,0 +1,2 @@
+n_patients	n_input_genes	panel_genes_removed	covariates_removed	expression_transform	trait	selected_power	scale_free_R2	scale_free_R2_cutoff	n_network_genes_after_qc	n_modules_including_grey	n_non_grey_modules	minimum_non_grey_module_q	confirmed_hubs	status
+154	20500	4	Age+historical_grade	log2(RSEM+1)	residualized_frozen_Tumor_HTS_M3	12	0.920709493957181	0.85	20067	38	37	0.0651360821018318	0	completed_no_confirmed_hub

@@ -1,0 +1,18 @@
+trajectory_patient	sample_id	IDH	1p19q	grade_histology	grade_who2021	CDKN2AB	PR_Status	include	reason	malignant_CNV_supported	reference_nonmalignant	tumor_candidate_CNV_uncertain	n_cells_Tumor	n_cells_Myeloid	n_cells_Oligodendrocytes	n_cells_Lymphocyte	n_cells_B_cells
+P633	CGGA_P633	IDH-mutant	non-codeleted	WHO III	G4	not_available_in_linked_clinical_fields	Recurrent	True	present_in_010_discovery_roster_and_grade_available	92	2572	213	305.0	2473.0	75.0	24.0	NA
+P647	CGGA_P647	IDH-mutant	non-codeleted	WHO II	G2	not_available_in_linked_clinical_fields	Primary	True	present_in_010_discovery_roster_and_grade_available	17	3006	22	39.0	2698.0	195.0	104.0	9.0
+P653	CGGA_P653	IDH-mutant	non-codeleted	WHO IV	G4	not_available_in_linked_clinical_fields	Recurrent	True	present_in_010_discovery_roster_and_grade_available	563	1610	2893	3456.0	1547.0	30.0	30.0	3.0
+P658	CGGA_P658	IDH-mutant	non-codeleted	WHO III	G4	not_available_in_linked_clinical_fields	Recurrent	True	present_in_010_discovery_roster_and_grade_available	762	2697	489	1251.0	2230.0	396.0	68.0	3.0
+P660	CGGA_P660	IDH-mutant	non-codeleted	WHO II	G2	not_available_in_linked_clinical_fields	Recurrent	True	present_in_010_discovery_roster_and_grade_available	2758	897	1283	4041.0	757.0	115.0	23.0	2.0
+P687	CGGA_P687	IDH-mutant	non-codeleted	WHO II	G2	not_available_in_linked_clinical_fields	Primary	True	present_in_010_discovery_roster_and_grade_available	29	4482	82	111.0	4177.0	267.0	38.0	NA
+P698	CGGA_P698	IDH-mutant	non-codeleted	WHO III	G3	not_available_in_linked_clinical_fields	Primary	True	present_in_010_discovery_roster_and_grade_available	298	10590	803	1101.0	8941.0	83.0	1158.0	408.0
+P699	CGGA_P699	IDH-mutant	non-codeleted	WHO II	G2	not_available_in_linked_clinical_fields	Primary	True	present_in_010_discovery_roster_and_grade_available	210	7652	317	527.0	7349.0	232.0	64.0	7.0
+P704	CGGA_P704	IDH-mutant	non-codeleted	WHO III	G3	not_available_in_linked_clinical_fields	Primary	True	present_in_010_discovery_roster_and_grade_available	674	5536	1665	2339.0	5237.0	66.0	217.0	16.0
+P711	CGGA_P711	IDH-mutant	non-codeleted	WHO IV	G4	not_available_in_linked_clinical_fields	Recurrent	True	present_in_010_discovery_roster_and_grade_available	2320	2486	2905	5225.0	2029.0	329.0	119.0	9.0
+P714	CGGA_P714	IDH-mutant	non-codeleted	WHO II	G2	not_available_in_linked_clinical_fields	Primary	True	present_in_010_discovery_roster_and_grade_available	28	1147	30	58.0	1089.0	42.0	16.0	NA
+P721	CGGA_P721	IDH-mutant	non-codeleted	WHO II	G2	not_available_in_linked_clinical_fields	Primary	True	present_in_010_discovery_roster_and_grade_available	588	855	171	759.0	843.0	8.0	4.0	NA
+P736	CGGA_P736	IDH-mutant	non-codeleted	WHO II	G2	not_available_in_linked_clinical_fields	Primary	True	present_in_010_discovery_roster_and_grade_available	693	315	2514	3207.0	172.0	96.0	46.0	1.0
+P737	CGGA_P737	IDH-mutant	non-codeleted	WHO II	G2	not_available_in_linked_clinical_fields	Primary	True	present_in_010_discovery_roster_and_grade_available	203	628	35	238.0	151.0	8.0	463.0	6.0
+P778	CGGA_P778	IDH-mutant	non-codeleted	WHO II	G4	not_available_in_linked_clinical_fields	Primary	True	present_in_010_discovery_roster_and_grade_available	720	2010	799	1519.0	1930.0	5.0	74.0	1.0
+P802	CGGA_P802	IDH-mutant	non-codeleted	WHO III	G3	not_available_in_linked_clinical_fields	Primary	True	present_in_010_discovery_roster_and_grade_available	196	2609	221	417.0	2400.0	191.0	16.0	2.0
+P882	CGGA_P882	IDH-mutant	non-codeleted	WHO IV	G4	not_available_in_linked_clinical_fields	Primary	True	present_in_010_discovery_roster_and_grade_available	326	1226	1025	1351.0	1071.0	119.0	33.0	3.0

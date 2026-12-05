@@ -7,6 +7,7 @@ scanpy	1.10.4	C:\IDHgradient\009_trajectory_robustness\.venv
 scipy	1.13.1	C:\IDHgradient\009_trajectory_robustness\.venv	
 pandas	2.2.3	C:\IDHgradient\009_trajectory_robustness\.venv	
 numpy	1.26.4	C:\IDHgradient\009_trajectory_robustness\.venv	
+matplotlib	3.11.2	C:\IDHgradient\009_trajectory_robustness\.venv	Phase report figures
 palantir	1.4.4	C:\IDHgradient\009_trajectory_robustness\.venv	
 harmonypy	0.0.10	C:\IDHgradient\009_trajectory_robustness\.venv	
 openpyxl	3.1.5	C:\IDHgradient\009_trajectory_robustness\.venv	Excel read support used in this workflow
@@ -14,7 +15,10 @@ R	4.5.3	C:\VisiumHD\r\envs\seurat6\lib\R	Reuse existing VisiumHD R runtime; R_HO
 monocle3	1.4.27	C:\VisiumHD\r\envs\seurat6\lib\R	
 mgcv	1.9.5	C:\VisiumHD\r\envs\seurat6\lib\R	
 limma	3.66.0	C:\VisiumHD\r\envs\seurat6\lib\R	
-survival	3.8.13	C:\VisiumHD\r\envs\seurat6\lib\R	
+survival	3.8.13	C:\VisiumHD\r\envs\seurat6\lib\R	Continuous Cox models
+WGCNA	1.74	C:\VisiumHD\r\envs\seurat6\tmp_011_phase1\011_R_library	TCGA independent-cohort signed network and hub screen
+impute	1.84.0	C:\VisiumHD\r\envs\seurat6\tmp_011_phase1\011_R_library	WGCNA dependency in the existing R runtime
+preprocessCore	1.72.0	C:\VisiumHD\r\envs\seurat6\tmp_011_phase1\011_R_library	WGCNA dependency in the existing R runtime
 edgeR	4.8.2	C:\VisiumHD\r\envs\seurat6\tmp_011_phase1\011_R_library	Added to the existing R environment's auxiliary package library
 R temporary files	fixed	C:\VisiumHD\r\envs\seurat6\tmp_011_phase1	R exchange outputs are copied to 011/results after completion
 Micromamba package cache	fixed	C:\VisiumHD\r\pkgs	Reuse existing VisiumHD cache

@@ -1,7 +1,7 @@
 # 011 核心代码执行说明
 
 ## 代码与完成范围
-这些脚本实现现有010结果复用、Grade-blind轨迹、患者级区域/程序汇总、同区域Grade对比和GAM、HPS/HTS探索性留一评分、edgeR表型相关基因、冻结候选signature、bulk投射、蛋白方向及配对关联、连续Cox和WGCNA候选hub。当前未在真实数据上运行；完整训练折内重新拟合cNMF/轨迹及持出细胞映射、独立队列数据下载与临床整理、基因级独立Cox、网络保留性验证仍需补齐。不要把共享参考评分当成真正独立预测。
+这些脚本实现现有010结果复用、Grade-blind轨迹、患者级区域/程序汇总、同区域Grade对比和GAM、HPS/HTS探索性留一评分、edgeR表型相关基因、冻结候选signature、bulk投射、蛋白方向及配对关联、连续Cox和WGCNA候选hub。011 已按真实数据完成主要流程；每阶段实际状态见 `reports/phase1_final/analysis_status.tsv`，结果解释见 `reports/phase1_final/report_zh.md`。没有重新拟合已有 cNMF。共享参考上的留一权重仍是 transductive 探索分数，不是真正独立预测。
 
 ## 1. 现有输入与环境
 使用原本已安装的009/007 Python/R。Python需 anndata, scanpy, scipy, pandas, numpy, networkx, matplotlib, harmony, palantir；R需 monocle3, mgcv, edgeR, limma, survival, WGCNA。检查解释器路径与库，不自动创建环境。不上传患者级原始表达矩阵或敏感临床资料。
@@ -40,7 +40,7 @@ freeze仅为探索性候选signature（排除top50定义基因，仍不消除共
 & $R "$S/survival.R" TCGA_curated.tsv CGGA_curated.tsv "$A/survival" OS Tumor_HPS Tumor_HTS "Age,Sex"
 & $R "$S/hub.R" independent_adjusted_expression.tsv independent_traits.tsv "$A/hub" Tumor_HTS 6
 ```
-hub的power 6仅命令示例；先检查pickSoftThreshold输出，记录真实选择。expression已在独立队列完成标准化及协变量校正，traits首列patient_id；至少50名患者为本项目探索性门槛。survival当前实现完整病例、连续Cox M0–M3、PH、发现模型系数固定的外部C-index；事件不足停止，尚未实现时间依赖AUC、校准、惩罚模型、M4或自动临床整理。独立验证集Cox是复核效应，不能把其重新拟合C-index称为冻结性能。网络hub为相关候选，非因果。
+hub 的 power 6 仅为命令示例。实际分析先检查 `pickSoftThreshold` 诊断，再使用满足官方 R²=0.85 判据的最小功率；本次 TCGA 队列选择 power 12。expression 在独立队列完成 log2(RSEM+1) 与年龄/历史组织学 Grade 残差化，traits 首列 sample ID；至少50名患者是本项目探索性门槛。WGCNA 参数和 hub 判据复用已提交 `hub.R`。官方函数文档：[pickSoftThreshold](https://search.r-project.org/CRAN/refmans/WGCNA/html/pickSoftThreshold.html)。survival 当前实现完整病例、连续 Cox、PH 与表观 C-index；事件不足时停止年龄调整模型。时间依赖 AUC、校准、惩罚模型、M4 和自动临床整理尚未实现。独立队列 Cox 是效应复核，不能把其重新拟合 C-index 称为冻结性能。网络 hub 是相关候选，不是因果驱动。
 candidate_evidence支持 --hubs 与 --gene-survival（需独立单基因Cox表，gene,HR,q,cohort），不把程序层HR分配给基因。
 
 ## 5. 检查

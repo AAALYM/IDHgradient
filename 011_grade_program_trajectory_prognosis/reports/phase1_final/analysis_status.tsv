@@ -1,0 +1,8 @@
+stage	status	core_result	main_limit
+01_cohort_lineage_cnmf	completed	17 patients; 3 primary analysis lineages; existing cNMF fully reused	Input SHA256 not calculated at user request; CDKN2A/B unavailable
+02_grade_blind_trajectories	completed	12 of 12 Monocle3 and Palantir raw/adjusted fits completed	Lymphocyte and B-cell trajectories excluded for sparse/mixed inputs
+03_grade_program_preference	completed	Tumor P6 grade association rho=0.6928 q=0.0123; G4-G2 usage difference=0.04836 q=0.01598	Cross-sectional grade association, not longitudinal progression
+04_program_dynamics_decomposition	completed	116 of 138 GAM tests q<0.05; regional decomposition generated	Exploratory shared-reference analysis
+05_hps_hts_grade2_overlap	completed	Patient-level continuous HPS/HTS computed; G2/G3-G4 range overlap table generated	Transductive shared reference; overlap is descriptive and not a prognostic cutoff
+06_expression_protein_validation	completed	Frozen signatures screened in TCGA; PXD056311 checked for grade-direction support	Protein direction does not validate survival or phenotype scores; signature coverage varies
+07_survival_and_hub	completed	TCGA-LGG 154 patients; G2 score-only models nonsignificant; WGCNA found no confirmed hub	Historical histology grade; Tumor HTS all-grade association is exploratory and imprecise

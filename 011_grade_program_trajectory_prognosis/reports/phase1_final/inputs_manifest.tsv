@@ -1,0 +1,14 @@
+path	role	shape	hash_status	status
+C:\IDHgradient\.trajectory-git\010_grade_multilineage\results\clinical.csv	010_patient_clinical_roster	17x13	not_computed_at_user_request	readable
+C:\IDHgradient\CGGA_IDH_A_Clinical_Information.xlsx	CARE_clinical_source	35x24	not_computed_at_user_request	readable
+C:\IDHgradient\002_single_cell\sample_malignancy.csv	002_sample_CNV_support_summary	17x4	not_computed_at_user_request	readable
+C:\IDHgradient\.trajectory-git\010_grade_multilineage\results\Tumor\counts.h5ad	Tumor_raw_counts	25944x36601	not_computed_at_user_request	readable
+C:\IDHgradient\.trajectory-git\010_grade_multilineage\results\Tumor\cnmf\usage.csv.gz	Tumor_cNMF_usage	25944x6	not_computed_at_user_request	readable
+C:\IDHgradient\.trajectory-git\010_grade_multilineage\results\Myeloid\counts.h5ad	Myeloid_raw_counts	45094x36601	not_computed_at_user_request	readable
+C:\IDHgradient\.trajectory-git\010_grade_multilineage\results\Myeloid\cnmf\usage.csv.gz	Myeloid_cNMF_usage	45094x6	not_computed_at_user_request	readable
+C:\IDHgradient\.trajectory-git\010_grade_multilineage\results\Oligodendrocytes\counts.h5ad	Oligodendrocytes_raw_counts	2257x36601	not_computed_at_user_request	readable
+C:\IDHgradient\.trajectory-git\010_grade_multilineage\results\Oligodendrocytes\cnmf\usage.csv.gz	Oligodendrocytes_cNMF_usage	2257x6	not_computed_at_user_request	readable
+C:\IDHgradient\.trajectory-git\010_grade_multilineage\results\Lymphocyte\counts.h5ad	Lymphocyte_raw_counts	2497x36601	not_computed_at_user_request	readable
+C:\IDHgradient\.trajectory-git\010_grade_multilineage\results\Lymphocyte\cnmf\usage.csv.gz	Lymphocyte_cNMF_usage	2497x8	not_computed_at_user_request	readable
+C:\IDHgradient\.trajectory-git\010_grade_multilineage\results\B_cells\counts.h5ad	B_cells_raw_counts	470x36601	not_computed_at_user_request	readable
+C:\IDHgradient\.trajectory-git\010_grade_multilineage\results\B_cells\cnmf\usage.csv.gz	B_cells_cNMF_usage	470x3	not_computed_at_user_request	readable

@@ -1,0 +1,6 @@
+lineage	n_cells	n_genes	n_patients	n_usage_cells	n_programs	matched_cell_ids	usage_match_fraction	unique_cell_ids	integer_raw_counts	cnmf_refit
+Tumor	25944	36601	17	25944	6	25944	1.0	True	True	no_reused_010_outputs
+Myeloid	45094	36601	17	45094	6	45094	1.0	True	True	no_reused_010_outputs
+Oligodendrocytes	2257	36601	17	2257	6	2257	1.0	True	True	no_reused_010_outputs
+Lymphocyte	2497	36601	17	2497	8	2497	1.0	True	True	no_reused_010_outputs
+B_cells	470	36601	13	470	3	470	1.0	True	True	no_reused_010_outputs

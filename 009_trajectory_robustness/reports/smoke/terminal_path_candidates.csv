@@ -1,3 +1,0 @@
-alignment,end_a,end_b,gap_fraction,terminal_cosine,matched_nodes,end_cells_a,end_cells_b,state_a,state_b,direction_markers,direction_agreement,node_trend_rho_median,unambiguous,terminal_supported,direction_supported,patient_a,patient_b
-alignment002,9,8,0.5,0.9274348939385516,2,47.0,279.0,NPC,NPC,9,0.4444444444444444,-0.9999999999999999,True,True,False,P698,P711
-alignment005,5,6,0.1428571428571429,0.4706070615928587,6,124.0,399.0,AC,MES,9,0.6666666666666666,0.4058397249567139,True,False,False,P698,P711

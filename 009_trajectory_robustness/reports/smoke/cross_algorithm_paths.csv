@@ -1,8 +1,0 @@
-fit,leaf,status,anchors,jaccard
-P698,Y_1,no_unique_terminal_anchor,0.0,
-P698,Y_8,low_overlap,,0.5524296675191815
-P711,Y_38,low_overlap,,0.39285714285714285
-P711,Y_6,no_unique_terminal_anchor,0.0,
-P711,Y_77,no_unique_terminal_anchor,0.0,
-P711,Y_83,no_unique_terminal_anchor,0.0,
-P711,Y_90,no_unique_terminal_anchor,0.0,

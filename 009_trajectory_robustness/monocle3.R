@@ -58,4 +58,10 @@ for (color in c("pseudotime","patient","root_score")) {
                   label_leaves=TRUE,label_branch_points=TRUE)
   ggsave(file.path(out,paste0("monocle3_",color,".png")),p,width=8,height=6,dpi=150)
 }
+# Export exact Monocle3 geometry for post-hoc plots; leave fit unchanged.
+tryCatch({
+  this_script <- sub("^--file=","",grep("^--file=",commandArgs(FALSE),value=TRUE)[1])
+  source(file.path(dirname(normalizePath(this_script)),"export_monocle3_coordinates.R"))
+  export_monocle3_coordinates(cds,out)
+},error=function(e)writeLines(conditionMessage(e),file.path(out,"monocle3_coordinate_export_error.txt")))
 capture.output(sessionInfo(),file=file.path(out,"R_sessionInfo.txt"))

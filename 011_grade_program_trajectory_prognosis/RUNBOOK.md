@@ -49,3 +49,18 @@ candidate_evidence支持 --hubs 与 --gene-survival（需独立单基因Cox表�
 & $Py "$S/test_scoring.py"
 ```
 测试为合成数学单元测试，不产生临床结果。正式运行后提交轻量汇总、必要图片、输入版本/状态及中文报告。当前代码尚未通过本地全流程验收。
+
+## Monocle3 Fig. 5B / Fig. 5F 风格统一绘图
+参考 Wu et al., [Integrative single-cell analysis reveals endothelial diversity in the vasa vasorum of human atherosclerosis](https://doi.org/10.1038/s42003-026-10095-1)，Fig. 5B（基因表达密度及拟时序轨迹）、Fig. 5F（基因表达随拟时序的三次样条曲线及95%置信区间）。参考图注确定主要设计，并非逐像素复刻。
+
+**5B**：使用 Monocle3 实际拟合 UMAP、黑色 principal graph、根连通树终末边定向箭头，不强制两支、不旋转坐标。不可排序细胞灰色；Grade 和每个 cNMF usage 单独展示。密度以 log1p(CP10k) 表达为权重作 Gaussian KDE，基因内最大值归一化，不能解释为局部平均表达，也不用于跨基因绝对比较。组图上方两个代表基因密度，下方 pseudotime。009 的 monocle3.R 新增导出 monocle3_umap.csv 和 monocle3_node_coordinates.csv；011 的 R exchange 自动复制 monocle3_* 文件。若旧结果没有实际坐标，且有匹配的 CDS.rds，可运行 `Rscript 009_trajectory_robustness/export_monocle3_coordinates.R CDS.rds FIT_DIR`；否则新 Tag 拟合，严禁将 Scanpy umap.csv 作为 Monocle3 坐标。
+
+**5F**：不需要 UMAP 坐标，复用旧 monocle3_cells.csv、edges/root 及 raw counts。逐基因绘制实际 Monocle3 拟时序（X轴）与平均 log1p(CP10k)（Y轴），多基因分面、彩色曲线和半透明95%点置信带。原文使用三次样条插值；本项目为避免细胞伪重复，改用固定三次回归样条与患者整簇 Bootstrap（默认500次）。各真实 root-to-leaf 路径分别绘图（共享主干纳入各路径）；all_finite 为混合路径的补充描述。每路径20共同bins，每患者bin≥5细胞、每患者≥3 bins、每bin≥3患者、总≥4患者及≥6 bins才拟合；患者等权，不在无支持区域外推。CI 不包含轨迹重拟合不确定性，不作因果或单调趋势结论。保留原始表达尺度，不做基因间Z-score。默认 cNMF 每程序前6个代表基因；可指定基因列表，未检测基因记录缺失，不生成虚假曲线。
+
+```powershell
+# 已有真实拟合：自动绘制5B+5F，几何缺失时仅5F
+& "$S/run_011.ps1" -CountsRoot $C -Python $Py -Rscript $R -Tag blind_v1 -Section plots
+# 只画5F：用户自选基因（示例，不代表已验证候选）
+& $Py "$S/plot_trajectory_fig5b.py" --fit "$S/results/blind_v1/Tumor/trajectory_adjusted" --counts-root $C --lineage Tumor --genes UBE2C TOP2A NUSAP1 BIRC5 CDK1 CCNB2 --kind 5f --out "$S/results/blind_v1/Tumor/trajectory_adjusted/fig5f_selected"
+```
+输出 `fig5_v1_both/` 或 `fig5_v1_5f/`：01_pseudotime、02_grade、03_usage_P*、05_fig5b_P*、06_fig5f_all_finite_P*、06_fig5f_leaf_*_P*、fig5f_curves.tsv、fig5f_patient_bins.tsv.gz、fig5f_status.tsv、plot_status.json。PNG 600 dpi、PDF/SVG（散点栅格化、文字和线条可编辑）。不覆盖既有结果；本次提交仅实现代码，真实数据与图需在现有本地环境验收。

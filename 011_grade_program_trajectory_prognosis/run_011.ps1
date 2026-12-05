@@ -2,7 +2,7 @@ param(
   [Parameter(Mandatory=$true)][string]$CountsRoot,
   [Parameter(Mandatory=$true)][string]$Python,
   [Parameter(Mandatory=$true)][string]$Rscript,
-  [ValidateSet('trajectory','features','phenotype','genes','all')][string]$Section='all',
+  [ValidateSet('trajectory','plots','features','phenotype','genes','all')][string]$Section='all',
   [ValidateSet('all','primary')][string]$Scope='all',
   [string]$Tag='baseline',
   [string[]]$Lineages=@('Tumor','Myeloid','Oligodendrocytes')
@@ -63,6 +63,22 @@ if($Section -in @('trajectory','all')){
       $cmd=@((Join-Path $Here 'trajectory_grade_blind.py'),'--lineage',$l,'--counts-root',$CountsRoot,'--tag',$Tag,'--rscript',$Rscript)
       if($adjust){$cmd+='--adjust'}
       Run $Python $cmd
+    }
+  }
+}
+if($Section -in @('plots','all')){
+  foreach($l in $Lineages){
+    foreach($mode in @('trajectory_raw','trajectory_adjusted')){
+      $fit=Join-Path $Here "results/$Tag/$l/$mode"
+      if(!(Test-Path (Join-Path $fit 'monocle3_cells.csv'))){Write-Warning "Missing Monocle3 fit: $fit";continue}
+      $kind='both'
+      if(!(Test-Path (Join-Path $fit 'monocle3_umap.csv')) -or !(Test-Path (Join-Path $fit 'monocle3_node_coordinates.csv'))){
+        Write-Warning "Actual Monocle3 geometry missing at $fit; produce Fig5F only. Export matching CDS or refit to a new Tag for Fig5B."
+        $kind='5f'
+      }
+      $plotout=Join-Path $fit "fig5_v1_$kind"
+      if(Test-Path $plotout){Write-Warning "Existing plot directory $plotout; no overwrite";continue}
+      Run $Python @((Join-Path $Here 'plot_trajectory_fig5b.py'),'--fit',$fit,'--counts-root',$CountsRoot,'--lineage',$l,'--out',$plotout,'--kind',$kind)
     }
   }
 }

@@ -29,3 +29,6 @@
 
 ## 核心脚本与命令
 见 [RUNBOOK.md](RUNBOOK.md)。首个里程碑为真实患者级程序矩阵、区域分布、区域程序关联及 HPS/HTS 图。共享参考留一权重是探索性结果，完整LOPO需另行实现。
+
+## Figure 5B / 5F 可视化
+详见 [RUNBOOK](RUNBOOK.md)：`run_011.ps1 -Section plots` 使用实际 Monocle3 几何绘制5B，并按真实根至叶路径绘制5F三次样条表达动态。旧拟合无几何时仍可绘制5F。

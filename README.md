@@ -23,4 +23,4 @@
 | [009](009_trajectory_robustness/实验报告.md) | 轨迹稳健性及 Grade-blind 肿瘤参考 | 保留核心代码和结果 |
 | [010](010_grade_multilineage/reports/实验报告.md) | 多谱系 cNMF/Grade、蛋白及探索性轨迹 | 复用 Grade-blind cNMF；原轨迹使用 G2 定根，只作历史探索性结果 |
 
-**011 为正式研究主线，当前为设计与部分代码准备，尚未执行真实数据。** 原始实验记录及旧报告仍保留为历史证据，部分已删除附件的链接可能不再有效。完整原版本固定在 [历史提交 d2532c2](https://github.com/AAALYM/IDHgradient/tree/d2532c275719eb9479d20962dc25cfb8c9168319)，原分支 grade-multilineage-mainline 与 main 不修改。
+**011 为正式研究主线，已提交计算设计和核心脚本，尚未执行真实数据；运行入口见 [RUNBOOK](011_grade_program_trajectory_prognosis/RUNBOOK.md)。** 原始实验记录及旧报告仍保留为历史证据，部分已删除附件的链接可能不再有效。完整原版本固定在 [历史提交 d2532c2](https://github.com/AAALYM/IDHgradient/tree/d2532c275719eb9479d20962dc25cfb8c9168319)，原分支 grade-multilineage-mainline 与 main 不修改。

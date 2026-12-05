@@ -18,3 +18,6 @@
 | candidate_evidence.tsv | gene,lineage,program,weight_rank,trajectory_support,phenotype_effect,protein_support,prognostic_support,kME,hub_status,priority |
 
 本地逐细胞数据与大矩阵留在 011/results，仓库提交轻量患者汇总、必要图和可复现脚本。模型、训练折及版本另保存 JSON；未完成的表不创建伪结果。
+
+## 当前实现补充
+见 RUNBOOK：clinical.tsv、pseudobulk/{lineage}.tsv.gz（患者×原始基因计数）、trajectory_grade.tsv、patient_region_program.tsv、regional_grade_decomposition.tsv、cross_algorithm/*.tsv、fold_models.json、gene_model_status.tsv、survival_status.tsv、frozen_validation_performance.tsv。当前实际文件按 results/<tag>/analysis_<scope>/ 子目录保存，不自动上传。逐步补齐目标schema中的临床审核、输入版本、真实独立验证列；缺失字段不可伪造。

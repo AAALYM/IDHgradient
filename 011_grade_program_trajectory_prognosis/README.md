@@ -17,8 +17,11 @@
 
 ## 当前状态
 - 01–02 可优先复用 010 已完成的结果（需核对文件版本及肿瘤身份）；三大蛋白程序可复用008。
-- 03 正式轨迹必须重新运行。提供 `trajectory_grade_blind.py` 作为现有 010 入口的替代原型；未实跑，不覆盖旧结果。默认仅 Tumor / Myeloid / Oligodendrocytes；混合 T/NK 需先拆分再定根，B 细胞数据不足不强算轨迹。
-- 04–08 为明确待实现的计算任务，先完成 01–05 再决定 signature 和生存分析。当前不能宣称存在已确认的高级别样 G2 或预后基因。
+- 03 正式轨迹必须重新运行。提供 `trajectory_grade_blind.py` 作为现有 010 入口的替代实现；未实跑，不覆盖旧结果。默认仅 Tumor / Myeloid / Oligodendrocytes；混合 T/NK 需先拆分再定根，B 细胞数据不足不强算轨迹。
+- 04–08 已提供可执行核心脚本，部分完整独立验证流程仍需补齐。先完成 01–05 再决定 signature 和生存分析。当前不能宣称存在已确认的高级别样 G2 或预后基因。
 
 ## 本地执行
 在含原始数据、既有环境的仓库根目录运行；可使用 IDHGRADIENT_DATA_ROOT 指向原数据目录，但现有 010 cNMF 与 009 R 依赖须可解析。先用已安装的 007/009 Python 和 R，不创建新环境；读取已有解释器和版本并记录。010/results 中 counts、usage 及蛋白大文件不在 GitHub，不能以压缩汇总表代替。新输出写入 011/results，提交轻量 reports、脚本和方法。运行前核对输入 sha/大小；禁止覆盖旧结果。详见 [CODEX](CODEX.md)、[METHODS](METHODS.md)、[SCHEMA](SCHEMA.md)。
+
+## 核心脚本与命令
+见 [RUNBOOK.md](RUNBOOK.md)。首个里程碑为真实患者级程序矩阵、区域分布、区域程序关联及 HPS/HTS 图。共享参考留一权重是探索性结果，完整LOPO需另行实现。

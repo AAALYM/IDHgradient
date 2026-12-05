@@ -8,3 +8,6 @@
 7. 下载/整理 TCGA CGGA 真实生存数据后，按METHODS执行连续 Cox 与外部验证。没有合格队列、Grade或OS事件不足时，停止相应检验并列出缺失项。WGCNA在足够大独立队列，最后做候选证据表。
 8. 主图仅保留：谱系组成、程序Grade偏好、M3/Palantir轨迹按Grade与程序上色、动态曲线、患者HPS/HTS散点、RNA–蛋白方向、独立队列Cox forest/KM、候选证据热图。其余图留本地。提交脚本、版本、主图、患者汇总和中文实验报告；报告区分 completed/failed/not_evaluable/planned。
 **首个里程碑：真实 patient_program_features + patient_trajectory_occupancy + phenotype_scores + Grade2分布图。** 后续才启动大队列生存与hub筛选。不得以脚本提交、exit code或旧图代替真实运行。
+
+## 已提交脚本后的执行要求
+优先按 [RUNBOOK](RUNBOOK.md) 运行现有代码，而非重写。先 compileall、test_scoring.py、核对本地输入与环境，修复真实运行错误。当前共享参考 LOPO 仅权重拟合；完整训练折内轨迹/cNMF重建与外部投射仍需开发。不得将未完成的生存、蛋白、网络验证标为已完成。核心阶段依赖外部队列整理后执行。

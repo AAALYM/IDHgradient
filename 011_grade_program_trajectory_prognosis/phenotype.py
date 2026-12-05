@@ -74,11 +74,13 @@ def run(src,out):
             q=d.dropna(subset=["HPS","HTS_"+method])
             if q.empty:continue
             fig,ax=plt.subplots(figsize=(6,5))
+            legend_handles=[]
             for grade,g in q.groupby("grade"):
-                ax.scatter(g.HPS,g["HTS_"+method],label="G"+str(grade))
-                if grade==2:
-                    for _,r in g.iterrows():ax.annotate(r.patient_id,(r.HPS,r["HTS_"+method]),fontsize=7)
+                # Keep patient IDs in the score table; omitting point labels prevents overlap.
+                legend_handles.append(ax.scatter(g.HPS,g["HTS_"+method],label="G"+str(grade)))
             ax.set(xlabel="HPS (LOPO weights)",ylabel="HTS "+method+" (LOPO weights)",title=l+" | "+mode+" | shared reference")
-            ax.legend();fig.tight_layout();fig.savefig(out/f"{l}_{mode}_{method}_phenotype.png",dpi=180);plt.close(fig)
+            # Pass explicit point handles so the Grade legend remains visible in saved images.
+            ax.legend(handles=legend_handles,labels=["G"+str(g) for g in sorted(q.grade.unique())])
+            fig.tight_layout();fig.savefig(out/f"{l}_{mode}_{method}_phenotype.png",dpi=180);plt.close(fig)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--features",type=Path,required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args();run(a.features,a.out)

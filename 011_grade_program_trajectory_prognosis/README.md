@@ -16,12 +16,14 @@
 | 08 Key genes | 前述证据及大队列共表达 | candidate evidence table、模块/hub、实验优先级 | 代表基因 ≠ hub ≠ 因果驱动 |
 
 ## 当前状态
-- 01–02 可优先复用 010 已完成的结果（需核对文件版本及肿瘤身份）；三大蛋白程序可复用008。
-- 03 正式轨迹必须重新运行。提供 `trajectory_grade_blind.py` 作为现有 010 入口的替代实现；未实跑，不覆盖旧结果。默认仅 Tumor / Myeloid / Oligodendrocytes；混合 T/NK 需先拆分再定根，B 细胞数据不足不强算轨迹。
-- 04–08 已提供可执行核心脚本，部分完整独立验证流程仍需补齐。先完成 01–05 再决定 signature 和生存分析。当前不能宣称存在已确认的高级别样 G2 或预后基因。
+- 010 的 cNMF counts、usage 和临床映射已复用；没有重新拟合 cNMF。
+- Tumor、Myeloid、Oligodendrocytes 的 Grade-blind Monocle3 和 Palantir raw/adjusted 轨迹已运行，12 个拟合成功；Lymphocyte 与 B_cells 不强行拟合。
+- 患者级程序、轨迹占据、Grade 关联、区域分解、GAM、HPS/HTS、探索性基因模型和 PXD056311 蛋白方向复核已运行。详细边界与结果见 `reports/phase1_final/report_zh.md`。
+- 目前最清楚的 Grade 相关信号是 Tumor P6（细胞周期/增殖相关程序）随 Grade 升高；它只是横断面分级关联，尚不能称为预后因子。CGGA 工作簿的 `Censor_OS` 字段未找到直接字段编码说明，且本地 TCGA 文件只有 CCS 单基因表达，因此没有输出 Cox 预后结论。
+- HPS/HTS 的训练范围是共享参考上的留一权重（transductive），不是独立留出患者图谱上的预测。蛋白结果属于 Grade 方向复核，不代表对 HPS/HTS 或生存结局的独立验证。
 
 ## 本地执行
-在含原始数据、既有环境的仓库根目录运行；可使用 IDHGRADIENT_DATA_ROOT 指向原数据目录，但现有 010 cNMF 与 009 R 依赖须可解析。先用已安装的 007/009 Python 和 R，不创建新环境；读取已有解释器和版本并记录。010/results 中 counts、usage 及蛋白大文件不在 GitHub，不能以压缩汇总表代替。新输出写入 011/results，提交轻量 reports、脚本和方法。运行前核对输入 sha/大小；禁止覆盖旧结果。详见 [CODEX](CODEX.md)、[METHODS](METHODS.md)、[SCHEMA](SCHEMA.md)。
+本项目计算固定使用 `C:\IDHgradient` 数据根目录、此仓库检出的 `011_grade_program_trajectory_prognosis`、`C:\IDHgradient\009_trajectory_robustness\.venv` Python 环境，以及 `C:\VisiumHD\r\envs\seurat6` 中已存在的 R 运行时。路径集中定义在 `runtime_paths.py`，版本记录在 `RUNTIME_LOCK.tsv`；通过 `run_011.ps1` 启动时会拒绝不匹配的解释器路径。R 临时文件和附加包库位于既有 VisiumHD R 环境下的 `tmp_011_phase1`，不创建新环境。普通 PowerShell 是本机执行入口；不使用 sandbox。010/results 中 counts、usage 及蛋白大文件不在 GitHub，不能以压缩汇总表代替。新输出写入 011/results，提交轻量 reports、脚本和方法。根据用户要求，本轮不计算 SHA256。详见 [CODEX](CODEX.md)、[METHODS](METHODS.md)、[SCHEMA](SCHEMA.md)。
 
 ## 核心脚本与命令
 见 [RUNBOOK.md](RUNBOOK.md)。首个里程碑为真实患者级程序矩阵、区域分布、区域程序关联及 HPS/HTS 图。共享参考留一权重是探索性结果，完整LOPO需另行实现。
